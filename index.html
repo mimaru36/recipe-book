@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -864,6 +865,11 @@
 
         <!-- サブパネルB：設定（Gemini APIキー・本の名前・バックアップ） -->
         <div id="panel-settings" class="is-hidden">
+          <!-- バージョン表示（キャッシュ確認用） -->
+          <div class="pad-x" style="margin-bottom: 10px; text-align: right;">
+            <span class="api-pill ok">v2.0（モデル自動判別対応）</span>
+          </div>
+
           <!-- Gemini APIキー設定 -->
           <div class="flush-right panel-surface">
             <div class="row-between" style="margin-bottom: 8px;">
@@ -884,7 +890,8 @@
               <button id="api-key-save" type="button" class="btn-orange tap" style="border-radius: 14px;">キーを保存</button>
               <button id="api-key-test" type="button" class="btn-beige tap" style="border-radius: 14px;">接続テスト</button>
             </div>
-            <button id="api-key-del" type="button" class="tap" style="width: 100%; font-size: 12px; font-weight: 700; color: var(--danger); padding: 6px;">
+            <div id="api-test-result" class="is-hidden" style="margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--beige); font-size: 11px; line-height: 1.5; white-space: pre-wrap; word-break: break-all;"></div>
+            <button id="api-key-del" type="button" class="tap" style="width: 100%; font-size: 12px; font-weight: 700; color: var(--danger); padding: 6px; margin-top: 4px;">
               保存したAPIキーを削除
             </button>
           </div>
@@ -1124,6 +1131,7 @@
 
     var STORAGE_KEY = 'recipe_book_gh_v1_data';
     var API_KEY_STORAGE = 'recipe_book_gemini_api_key';
+    var MODEL_STORAGE = 'recipe_book_gemini_model';
 
     var DEFAULT_BOOKS = {
       book1: 'レシピ本①',
@@ -1340,8 +1348,20 @@
 
     function setApiKey(val) {
       try {
-        if (val) localStorage.setItem(API_KEY_STORAGE, val.trim());
+        var clean = (val || '').trim();
+        if (clean) localStorage.setItem(API_KEY_STORAGE, clean);
         else localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+    }
+
+    function getSavedModel() {
+      try { return (localStorage.getItem(MODEL_STORAGE) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function setSavedModel(modelName) {
+      try {
+        if (modelName) localStorage.setItem(MODEL_STORAGE, String(modelName).trim());
+        else localStorage.removeItem(MODEL_STORAGE);
       } catch (e) {}
     }
 
@@ -1611,7 +1631,8 @@
       var key = getApiKey();
       $('api-key-input').value = key;
       var pill = $('api-status-pill');
-      pill.textContent = key ? '設定済' : '未設定';
+      var savedModel = getSavedModel();
+      pill.textContent = key ? (savedModel ? '設定済 (' + savedModel + ')' : '設定済') : '未設定';
       pill.classList.toggle('ok', !!key);
 
       $('set-book1').value = bookName('book1');
@@ -1629,152 +1650,152 @@
         $('detail-fav').style.color = r.favorite ? 'var(--orange)' : 'var(--sub)';
       }
       showToast(r.favorite ? 'お気に入りに追加しました' : 'お気に入りを解除しました');
-    }
-
-    // 詳細モーダル
-    function openDetail(id) {
-      var r = state.recipes.find(function (x) { return x.id === id; });
-      if (!r) return;
-      state.detailId = id;
-
-      $('detail-book').textContent = bookName(r.bookId) + (r.page ? ' p.' + r.page : '');
-      $('detail-title').textContent = r.title;
-      $('detail-fav').style.color = r.favorite ? 'var(--orange)' : 'var(--sub)';
-
-      var tags = [r.category].concat(r.subTags || []).filter(Boolean);
-      $('detail-tags').innerHTML = tags.map(function (t) {
-        return '<span class="tag-pill" style="background:rgba(255,255,255,0.75);"># ' + esc(t) + '</span>';
-      }).join('');
-
-      var hasIng = r.ingredients && r.ingredients.length > 0;
-      var hasSt = r.steps && r.steps.length > 0;
-      var hasMm = r.memo && r.memo.trim().length > 0;
-
-      $('detail-empty').classList.toggle('is-hidden', hasIng || hasSt || hasMm);
-      $('detail-memo-box').classList.toggle('is-hidden', !hasMm);
-      if (hasMm) $('detail-memo').textContent = r.memo;
-
-      $('detail-ing-box').classList.toggle('is-hidden', !hasIng);
-      if (hasIng) {
-        var checked = state.checkedMap[id] || {};
-        $('detail-ing-list').innerHTML = r.ingredients.map(function (line, i) {
-          return '<label class="ing-item"><input type="checkbox" data-chk-idx="' + i + '"' + (checked[i] ? ' checked' : '') + ' /><span>' + esc(line) + '</span></label>';
-        }).join('');
+    function pickOrderedModels(rawModels) {
+      var names = [];
+      for (var i = 0; i < rawModels.length; i++) {
+        var m = rawModels[i];
+        var methods = m && Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+        if (methods.indexOf('generateContent') === -1) continue;
+        var shortName = String(m.name || '').replace(/^models\//, '').trim();
+        if (!shortName) continue;
+        // 画像読み取り・テキスト生成に不向きな専用モデルを除外
+        if (/embedding|aqa|imagen|veo|tts|audio|live|thinking/i.test(shortName)) continue;
+        if (names.indexOf(shortName) === -1) names.push(shortName);
       }
 
-      $('detail-steps-box').classList.toggle('is-hidden', !hasSt);
-      if (hasSt) {
-        $('detail-steps-list').innerHTML = r.steps.map(function (st, i) {
-          return '<div class="step-item"><span class="step-num">' + (i + 1) + '</span><div>' + esc(st) + '</div></div>';
-        }).join('');
+      var priority = [
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-1.5-flash'
+      ];
+
+      function score(name) {
+        var pIdx = priority.indexOf(name);
+        if (pIdx !== -1) return pIdx;
+        if (/^gemini-2\.5-flash/.test(name)) return 10;
+        if (/^gemini-2\.0-flash/.test(name)) return 20;
+        if (/^gemini-1\.5-flash/.test(name)) return 30;
+        if (/flash/i.test(name) && /gemini/i.test(name)) return 40;
+        if (/gemini/i.test(name)) return 50;
+        return 100;
       }
 
-      $('detail-modal').classList.remove('is-hidden');
-    }
-
-    function openEdit(id) {
-      var r = state.recipes.find(function (x) { return x.id === id; });
-      if (!r) return;
-      populateBookSelect($('edit-book'));
-      $('edit-id').value = r.id;
-      $('edit-title').value = r.title;
-      $('edit-book').value = r.bookId;
-      $('edit-page').value = r.page || '';
-      $('edit-cat').value = r.category || '';
-      $('edit-ing').value = (r.ingredients || []).join('\n');
-      $('edit-steps').value = (r.steps || []).join('\n');
-      $('edit-memo').value = r.memo || '';
-      $('edit-modal').classList.remove('is-hidden');
-    }
-
-    // =========================================================
-    // 写真から文字だけ読み取る（Gemini API・写真は保存せず破棄）
-    // =========================================================
-    function resizeImage(file) {
-      return new Promise(function (resolve, reject) {
-        var reader = new FileReader();
-        reader.onerror = function () { reject(new Error('写真ファイルの読み込みに失敗しました。')); };
-        reader.onload = function () {
-          var img = new Image();
-          img.onerror = function () {
-            img.src = '';
-            reject(new Error('この画像形式は読み込めませんでした（JPEG/PNGをお試しください）。'));
-          };
-          img.onload = function () {
-            try {
-              var MAX = 1400;
-              var w = img.naturalWidth || img.width;
-              var h = img.naturalHeight || img.height;
-              if (w > MAX || h > MAX) {
-                if (w >= h) { h = Math.round(h * MAX / w); w = MAX; }
-                else { w = Math.round(w * MAX / h); h = MAX; }
-              }
-              var canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              var ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#FFFFFF';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              var base64 = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
-              // メモリ・DOMから即時破棄
-              canvas.width = 0;
-              canvas.height = 0;
-              img.src = '';
-              if (!base64) throw new Error('画像の圧縮に失敗しました。');
-              resolve({ mimeType: 'image/jpeg', data: base64 });
-            } catch (err) {
-              img.src = '';
-              reject(err);
-            }
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
+      return names.sort(function (a, b) {
+        var sa = score(a);
+        var sb = score(b);
+        if (sa !== sb) return sa - sb;
+        return a.localeCompare(b);
       });
     }
 
-    async function callGemini(apiKey, payload) {
-      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
-      var lastErr = null;
-
-      for (var i = 0; i < models.length; i++) {
-        var model = models[i];
-        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
-        var res;
-        try {
-          res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (e) {
-          lastErr = new Error('通信に失敗しました。電波状況をご確認のうえお試しください。');
-          continue;
-        }
-
-        if (res.ok) {
-          return await res.json();
-        }
-
-        // 404や一時エラー時は次のモデルへ自動フォールバック
-        if (res.status === 404 || res.status === 429 || res.status >= 500) {
-          lastErr = new Error(
-            res.status === 429
-              ? 'リクエスト上限に達しました。少し時間をおいてお試しください。'
-              : 'APIエラー (' + res.status + ')。時間をおいてお試しください。'
-          );
-          continue;
-        }
-
-        if (res.status === 400 || res.status === 403) {
-          throw new Error('APIキーが無効か権限がありません。設定画面でキーを確認してください。');
-        }
-
-        throw new Error('APIエラー (' + res.status + ')');
+    async function fetchAvailableModels(apiKey) {
+      var url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey);
+      var res;
+      try {
+        res = await fetch(url, { method: 'GET' });
+      } catch (e) {
+        throw new Error('モデル一覧の取得に失敗しました（通信エラー）。電波状況をご確認ください。');
       }
 
-      throw lastErr || new Error('APIの呼び出しに失敗しました。');
+      var bodyText = '';
+      var bodyJson = null;
+      try {
+        bodyText = await res.text();
+        bodyJson = JSON.parse(bodyText);
+      } catch (e) {}
+
+      if (!res.ok) {
+        var apiMsg = (bodyJson && bodyJson.error && bodyJson.error.message) ? bodyJson.error.message : bodyText.slice(0, 200);
+        throw new Error('モデル一覧の取得エラー (HTTP ' + res.status + ')\n詳細: ' + (apiMsg || '不明なエラー'));
+      }
+
+      var ordered = pickOrderedModels((bodyJson && bodyJson.models) || []);
+      if (ordered.length === 0) {
+        throw new Error('このAPIキーで利用可能なgenerateContent対応モデルが見つかりませんでした。');
+      }
+      return ordered;
+    }
+
+    async function tryGenerateWithModel(apiKey, model, payload) {
+      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+      var res;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        var netErr = new Error('通信に失敗しました（モデル: ' + model + '）。電波状況をご確認のうえお試しください。');
+        netErr.status = 0;
+        netErr.model = model;
+        throw netErr;
+      }
+
+      var text = '';
+      var json = null;
+      try {
+        text = await res.text();
+        json = JSON.parse(text);
+      } catch (e) {}
+
+      if (res.ok) {
+        return json;
+      }
+
+      var detail = (json && json.error && json.error.message) ? json.error.message : text.slice(0, 200);
+      var err = new Error('HTTP ' + res.status + '（モデル: ' + model + '）\n詳細: ' + (detail || 'エラー詳細なし'));
+      err.status = res.status;
+      err.model = model;
+      throw err;
+    }
+
+    async function callGemini(apiKey, payload, forceRefresh) {
+      var cleanKey = String(apiKey || '').trim();
+      var tried = [];
+      var lastErr = null;
+
+      // 1. 保存済みモデルがあれば最初に試す（強制再取得でない場合）
+      var saved = !forceRefresh ? getSavedModel() : '';
+      if (saved) {
+        tried.push(saved);
+        try {
+          var okJson = await tryGenerateWithModel(cleanKey, saved, payload);
+          return { data: okJson, model: saved };
+        } catch (err) {
+          lastErr = err;
+          // 認証エラー(400/403)はモデルを変えても直らないため即終了
+          if (err.status === 400 || err.status === 403) {
+            throw err;
+          }
+          // 404等の場合は保存済みモデルを破棄してモデル一覧を再取得
+          if (err.status === 404) {
+            setSavedModel('');
+          }
+        }
+      }
+
+      // 2. 利用可能なモデル一覧を取得し、優先順位順に試行
+      var candidates = await fetchAvailableModels(cleanKey);
+      for (var i = 0; i < candidates.length; i++) {
+        var model = candidates[i];
+        if (tried.indexOf(model) !== -1) continue;
+        tried.push(model);
+        try {
+          var resJson = await tryGenerateWithModel(cleanKey, model, payload);
+          setSavedModel(model);
+          return { data: resJson, model: model };
+        } catch (err2) {
+          lastErr = err2;
+          if (err2.status === 400 || err2.status === 403) {
+            throw err2;
+          }
+          // 404 / 429 / 5xx なら次の候補モデルへ自動フォールバック
+        }
+      }
+
+      throw lastErr || new Error('利用可能なモデルでの呼び出しに失敗しました（試行: ' + tried.join(', ') + '）');
     }
 
     function parseOcrJson(text) {
@@ -1843,7 +1864,8 @@
           contents: [{ role: 'user', parts: [{ text: prompt }].concat(parts) }]
         };
 
-        var json = await callGemini(apiKey, payload);
+        var result = await callGemini(apiKey, payload, false);
+        var json = result.data;
         var rawText = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts)
           ? json.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('\n')
           : '';
@@ -1969,30 +1991,42 @@
         return;
       }
       setApiKey(val);
+      setSavedModel('');
       renderAddOrSettings();
       showToast('APIキーをこの端末に保存しました');
     });
     $('api-key-del').addEventListener('click', function () {
       setApiKey('');
+      setSavedModel('');
+      $('api-test-result').classList.add('is-hidden');
       renderAddOrSettings();
       showToast('APIキーを削除しました');
     });
     $('api-key-test').addEventListener('click', async function () {
-      var key = $('api-key-input').value.trim() || getApiKey();
+      var key = ($('api-key-input').value || '').trim() || getApiKey();
+      var resBox = $('api-test-result');
       if (!key) {
         showToast('先にAPIキーを入力してください');
         return;
       }
       $('ocr-load-title').textContent = '接続テスト中...';
-      $('ocr-load-sub').textContent = 'Gemini APIとの通信を確認しています。';
+      $('ocr-load-sub').textContent = '利用可能なGeminiモデルを自動で判別しています。';
       $('ocr-loading').classList.remove('is-hidden');
       try {
-        await callGemini(key, { contents: [{ role: 'user', parts: [{ text: 'OKとだけ返してください' }] }] });
+        var result = await callGemini(key, { contents: [{ role: 'user', parts: [{ text: 'OKとだけ返してください' }] }] }, true);
         setApiKey(key);
         renderAddOrSettings();
-        showToast('接続成功！写真読み取りが使えます');
+        var okMsg = '接続に成功しました！（使用モデル: ' + result.model + '）';
+        resBox.textContent = okMsg;
+        resBox.style.color = 'var(--brown)';
+        resBox.classList.remove('is-hidden');
+        showToast(okMsg);
       } catch (err) {
-        showToast(err.message || '接続に失敗しました');
+        var errMsg = err.message || '接続に失敗しました';
+        resBox.textContent = '接続失敗\n' + errMsg;
+        resBox.style.color = 'var(--danger)';
+        resBox.classList.remove('is-hidden');
+        showToast('接続に失敗しました（下の詳細を確認してください）');
       } finally {
         $('ocr-loading').classList.add('is-hidden');
       }
@@ -2218,3 +2252,4 @@
   </script>
 </body>
 </html>
+```
