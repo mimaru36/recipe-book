@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="レシピブック" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#F3C653" />
+  <meta name="theme-color" content="#F3C64F" />
+  <link rel="manifest" href="manifest.json" />
   <title>レシピブック</title>
   <!-- SVGファビコン（ホーム画面・ブラウザタブ用） -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F3C653'/%3E%3Ccircle cx='48' cy='18' r='12' fill='%23F2994A'/%3E%3Crect x='14' y='16' width='26' height='32' rx='4' fill='%23FAF8F5'/%3E%3Cpath d='M20 25h14M20 32h14M20 39h9' stroke='%233D352E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F3C64F'/%3E%3Ccircle cx='48' cy='18' r='12' fill='%23F2994A'/%3E%3Crect x='14' y='16' width='26' height='32' rx='4' fill='%23FAF8F5'/%3E%3Cpath d='M20 25h14M20 32h14M20 39h9' stroke='%233D352E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #FAF8F5;
       --surface: #FFFFFF;
-      --mustard: #F3C653;
+      --mustard: #F3C64F;
       --orange: #F2994A;
       --beige: #EDE4D3;
       --brown: #3D352E;
@@ -1735,19 +1735,46 @@
     }
 
     async function callGemini(apiKey, payload) {
-      var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
-      var res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) {
-        var errMsg = 'APIエラー (' + res.status + ')';
-        if (res.status === 400 || res.status === 403) errMsg = 'APIキーが無効か権限がありません。設定画面でキーを確認してください。';
-        else if (res.status === 429) errMsg = 'リクエスト上限に達しました。少し時間をおいてお試しください。';
-        throw new Error(errMsg);
+      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+      var lastErr = null;
+
+      for (var i = 0; i < models.length; i++) {
+        var model = models[i];
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
+        var res;
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {
+          lastErr = new Error('通信に失敗しました。電波状況をご確認のうえお試しください。');
+          continue;
+        }
+
+        if (res.ok) {
+          return await res.json();
+        }
+
+        // 404や一時エラー時は次のモデルへ自動フォールバック
+        if (res.status === 404 || res.status === 429 || res.status >= 500) {
+          lastErr = new Error(
+            res.status === 429
+              ? 'リクエスト上限に達しました。少し時間をおいてお試しください。'
+              : 'APIエラー (' + res.status + ')。時間をおいてお試しください。'
+          );
+          continue;
+        }
+
+        if (res.status === 400 || res.status === 403) {
+          throw new Error('APIキーが無効か権限がありません。設定画面でキーを確認してください。');
+        }
+
+        throw new Error('APIエラー (' + res.status + ')');
       }
-      return await res.json();
+
+      throw lastErr || new Error('APIの呼び出しに失敗しました。');
     }
 
     function parseOcrJson(text) {
