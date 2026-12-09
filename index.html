@@ -18,6 +18,8 @@
       --mustard: #F3C64F;
       --orange: #F29938;
       --beige: #EDE4D3;
+      --group-bg: #FAF5EC;
+      --divider: #F0EAE0;
       --text: #3A322A;
       --sub: #8A7F75;
       --danger: #D94B3D;
@@ -198,6 +200,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .servings-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-left: 2px;
     }
 
     .dot-orange {
@@ -520,6 +529,129 @@
       background: rgba(243, 198, 79, 0.45);
     }
 
+    /* =========================================================
+       材料2カラムリスト＆合わせ調味料グループブロック（v2.6）
+       ========================================================= */
+    .ing-list {
+      margin-top: 10px;
+    }
+
+    .ing-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--divider);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .ing-row:last-child {
+      border-bottom: none;
+    }
+
+    .ing-name {
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .ing-amt {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+      flex-shrink: 0;
+      max-width: 48%;
+      word-break: break-word;
+    }
+
+    .ing-group-block {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 10px 12px 10px 10px;
+      background: var(--group-bg);
+      border-left: 4px solid var(--orange);
+      border-radius: 0 16px 16px 0;
+    }
+
+    .ing-group-badge-col {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .ing-group-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--orange);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .ing-group-rows {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ing-group-rows .ing-row {
+      padding: 6px 0;
+    }
+
+    /* 手順内のグループ記号インラインバッジ */
+    .group-ref {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: var(--surface);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      vertical-align: 1px;
+    }
+
+    /* ポイントカード */
+    .point-card {
+      background: var(--beige);
+      padding: 14px 18px;
+    }
+
+    .point-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .point-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
     /* フォーム */
     .field {
       margin-bottom: 12px;
@@ -645,7 +777,7 @@
 
     .step-text {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--text);
       word-break: break-word;
       flex: 1;
@@ -667,6 +799,10 @@
       color: var(--sub);
     }
 
+    .step-item.done .group-ref {
+      opacity: 0.65;
+    }
+
     .progress-pill {
       background: rgba(243, 198, 79, 0.45);
       color: var(--text);
@@ -679,18 +815,6 @@
     .progress-pill.all-done {
       background: var(--orange);
       color: var(--surface);
-    }
-
-    .ing-detail-box {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1.5px solid var(--beige);
-      font-size: 13px;
-      line-height: 1.65;
-      white-space: pre-wrap;
-      color: var(--text);
     }
 
     .empty-box {
@@ -950,6 +1074,8 @@
           <input id="search-text-input" type="text" class="pill-input" placeholder="検索..." />
         </div>
 
+        <div id="search-book-chips" class="chip-scroll"></div>
+
         <div class="flush-right panel-surface">
           <div class="row-between" style="margin-bottom: 10px;">
             <h3 class="sec-title"><span class="dot-orange"></span>メイン材料</h3>
@@ -1002,6 +1128,10 @@
 
             <div class="grid-2 field">
               <div>
+                <label class="field-label" for="form-servings">人数</label>
+                <input id="form-servings" type="text" class="text-input" placeholder="2人分" />
+              </div>
+              <div>
                 <label class="field-label" for="form-category">カテゴリ</label>
                 <select id="form-category" class="select-input">
                   <option value="主菜">主菜</option>
@@ -1009,20 +1139,22 @@
                   <option value="汁物">汁物</option>
                 </select>
               </div>
+            </div>
+
+            <div class="grid-2 field">
               <div>
                 <label class="field-label" for="form-main-ing">メイン材料</label>
                 <input id="form-main-ing" type="text" class="text-input" required />
               </div>
-            </div>
-
-            <div class="field">
-              <label class="field-label" for="form-sub-ings">組み合わせ食材</label>
-              <input id="form-sub-ings" type="text" class="text-input" />
+              <div>
+                <label class="field-label" for="form-sub-ings">材料タグ</label>
+                <input id="form-sub-ings" type="text" class="text-input" placeholder="きのこ、ねぎ" />
+              </div>
             </div>
 
             <div class="field">
               <label class="field-label" for="form-ing-detail">材料・分量</label>
-              <textarea id="form-ing-detail" rows="3" class="text-area"></textarea>
+              <textarea id="form-ing-detail" rows="6" class="text-area" placeholder="生ざけ : 2切れ&#10;[A]&#10;しょうゆ : 大さじ1&#10;[/]"></textarea>
             </div>
 
             <div class="field">
@@ -1031,7 +1163,7 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="form-memo">メモ</label>
+              <label class="field-label" for="form-memo">ポイント</label>
               <textarea id="form-memo" rows="2" class="text-area"></textarea>
             </div>
 
@@ -1089,9 +1221,12 @@
 
         <div class="modal-body">
           <div class="flush-left panel-surface">
-            <h3 class="sec-title" style="margin-bottom: 8px;"><span class="dot-orange"></span>材料</h3>
+            <h3 class="sec-title" style="margin-bottom: 8px;">
+              <span class="dot-orange"></span>材料
+              <span id="detail-servings" class="servings-label is-hidden"></span>
+            </h3>
             <div id="detail-tags" class="chip-wrap"></div>
-            <div id="detail-ing-detail" class="ing-detail-box is-hidden"></div>
+            <div id="detail-ing-list" class="ing-list is-hidden"></div>
           </div>
 
           <div class="flush-right panel-surface">
@@ -1105,9 +1240,9 @@
             <div id="detail-steps-container"></div>
           </div>
 
-          <div id="detail-memo-card" class="flush-left panel-surface is-hidden">
-            <h3 class="sec-title" style="margin-bottom: 6px;"><span class="dot-orange"></span>メモ</h3>
-            <div id="detail-memo-text" style="font-size: 13px; color: var(--text); white-space: pre-wrap;"></div>
+          <div id="detail-memo-card" class="flush-left point-card is-hidden">
+            <div class="point-label"><span class="dot-orange"></span>Point</div>
+            <div id="detail-memo-text" class="point-text"></div>
           </div>
         </div>
       </div>
@@ -1120,7 +1255,7 @@
           <div class="row-between">
             <div style="display: flex; align-items: center; gap: 8px;">
               <h2 style="font-size: 18px; font-weight: 900;">設定</h2>
-              <span class="version-badge">v2.5</span>
+              <span class="version-badge">v2.6</span>
             </div>
             <button id="settings-close-btn" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
           </div>
@@ -1197,8 +1332,10 @@
       }
 
       function on(id, evt, handler) {
-        var el = $(id);
-        if (el) el.addEventListener(evt, handler);
+        try {
+          var el = $(id);
+          if (el) el.addEventListener(evt, handler);
+        } catch (e) {}
       }
 
       function esc(str) {
@@ -1228,7 +1365,7 @@
         }
       }
 
-      // ストレージキー（過去バージョン互換あり）
+      // ストレージキー（v2.1〜v2.5互換）
       var STORAGE_RECIPES = 'recipe_book_v22_recipes';
       var LEGACY_RECIPES_KEYS = ['recipe_book_v21_recipes', 'recipeBook_recipes', 'recipe_book_recipes'];
       var STORAGE_API_KEY = 'recipe_book_v22_api_key';
@@ -1241,22 +1378,61 @@
       var BOOK_1 = '毎日のおかず帳';
       var BOOK_2 = '季節のスープと副菜';
 
-      // 初期レシピデータ（2冊・12品）
+      // 初期レシピデータ（先頭に「さけときのこのガリバタしょうゆ炒め」を収録）
       var INITIAL_RECIPES = [
+        {
+          id: 'r0-garibata',
+          title: 'さけときのこのガリバタしょうゆ炒め',
+          bookName: BOOK_1,
+          page: 10,
+          servings: '2人分',
+          category: '主菜',
+          mainIngredient: '鮭',
+          subIngredients: ['しめじ', 'バター', 'にんにく'],
+          ingredientsDetail: [
+            '生ざけ : 2切れ (200g)',
+            'しめじ : 1袋',
+            '塩、こしょう : 各少々',
+            '薄力粉 : 大さじ1',
+            'サラダ油 : 小さじ2',
+            '[A]',
+            'しょうゆ、酒、みりん : 各大さじ1',
+            'バター : 10g',
+            'にんにくチューブ : 2cm',
+            '[/]',
+            'パセリ（みじん切り）、粗びき黒こしょう : 各適量'
+          ].join('\n'),
+          steps: [
+            'しめじは石づきを取りほぐす。生ざけはひと口大に切り、塩、こしょうをふって薄力粉をまぶす。Aは合わせておく。',
+            'フライパンにサラダ油を中火で熱し、1のさけを両面色よく焼く。ほぼ火が通ったら、しめじを加えて炒め合わせる。',
+            '2にAを加えてやさしくからめ、器に盛り、パセリと黒こしょうをふる。'
+          ],
+          memo: 'さけの身がくずれないように、炒め合わせる時はやさしく。',
+          createdAt: 200
+        },
         {
           id: 'r1',
           title: '鶏もも肉の甘辛照り焼き',
           bookName: BOOK_1,
           page: 14,
+          servings: '2人分',
           category: '主菜',
           mainIngredient: '鶏肉',
           subIngredients: ['ねぎ', 'ごま'],
-          ingredientsDetail: '鶏もも肉 1枚（300g）\n長ねぎ 1/2本\nしょうゆ・みりん・酒 各大さじ2\n砂糖 大さじ1',
+          ingredientsDetail: [
+            '鶏もも肉 : 1枚 (300g)',
+            '長ねぎ : 1/2本',
+            '[A]',
+            'しょうゆ、みりん、酒 : 各大さじ2',
+            '砂糖 : 大さじ1',
+            '[/]',
+            '白いりごま : 適量'
+          ].join('\n'),
           steps: [
-            '鶏もも肉は厚い部分に切り込みを入れて均等にする。',
+            '鶏もも肉は厚い部分に切り込みを入れて均等にする。Aは混ぜ合わせておく。',
             'フライパンで皮目を下にして中火で4〜5分焼く。',
             '裏返してふたをし、弱めの中火で3〜4分蒸し焼きにする。',
-            '余分な脂を拭き取り、合わせた調味料を加えて煮絡める。',
+            '余分な脂を拭き取り、Aを加えて煮絡める。',
             '切って器に盛り、ねぎとごまを散らす。'
           ],
           memo: '皮目からじっくり焼くとパリッと仕上がる',
@@ -1267,10 +1443,18 @@
           title: '豚バラとキャベツの塩バター蒸し',
           bookName: BOOK_1,
           page: 24,
+          servings: '2人分',
           category: '主菜',
           mainIngredient: '豚肉',
           subIngredients: ['キャベツ', 'にんにく'],
-          ingredientsDetail: '豚バラ薄切り肉 200g\nキャベツ 1/4個\nにんにく 1かけ\n酒 大さじ2、塩 小さじ1/3、バター 15g',
+          ingredientsDetail: [
+            '豚バラ薄切り肉 : 200g',
+            'キャベツ : 1/4個',
+            'にんにく : 1かけ',
+            '酒 : 大さじ2',
+            '塩 : 小さじ1/3',
+            'バター : 15g'
+          ].join('\n'),
           steps: [
             'キャベツはざく切り、豚肉は5cm幅に切る。',
             'フライパンにキャベツ、豚肉、にんにくを重ね、酒と塩を回しかける。',
@@ -1285,13 +1469,23 @@
           title: '鮭ときのこのみそバターホイル焼き',
           bookName: BOOK_1,
           page: 36,
+          servings: '2人分',
           category: '主菜',
           mainIngredient: '鮭',
           subIngredients: ['きのこ', '玉ねぎ'],
-          ingredientsDetail: '生鮭 2切れ\nしめじ・えのき 各1/2パック\n玉ねぎ 1/4個\nみそ 大さじ1、みりん 大さじ1、バター 20g',
+          ingredientsDetail: [
+            '生鮭 : 2切れ',
+            'しめじ、えのき : 各1/2パック',
+            '玉ねぎ : 1/4個',
+            '[A]',
+            'みそ : 大さじ1',
+            'みりん : 大さじ1',
+            '[/]',
+            'バター : 20g'
+          ].join('\n'),
           steps: [
             'アルミホイルに薄切り玉ねぎと鮭をのせる。',
-            'ほぐしたきのこ、混ぜたみそ・みりん、バターをのせて包む。',
+            'ほぐしたきのこ、合わせたA、バターをのせて包む。',
             'フライパンに並べて水大さじ3を入れ、ふたをして中火で10〜12分蒸す。'
           ],
           memo: 'トースターで15分焼いてもOK',
@@ -1302,68 +1496,51 @@
           title: '豚ロースのチーズポークチャップ',
           bookName: BOOK_1,
           page: 48,
+          servings: '2人分',
           category: '主菜',
           mainIngredient: '豚肉',
           subIngredients: ['チーズ', '玉ねぎ'],
-          ingredientsDetail: '豚ロース肉 250g\n玉ねぎ 1/2個\nピザ用チーズ 40g\nケチャップ 大さじ3、ウスターソース 大さじ1',
+          ingredientsDetail: [
+            '豚ロース肉 : 250g',
+            '玉ねぎ : 1/2個',
+            'ピザ用チーズ : 40g',
+            '[A]',
+            'ケチャップ : 大さじ3',
+            'ウスターソース : 大さじ1',
+            '[/]'
+          ].join('\n'),
           steps: [
             '玉ねぎは薄切りにし、豚肉に塩こしょうと薄力粉をまぶす。',
             'フライパンで豚肉と玉ねぎを中火で炒める。',
-            '合わせたケチャップソースを加えて絡める。',
+            '合わせたAを加えて絡める。',
             'チーズを散らし、ふたをして弱火で1分溶かす。'
           ],
           memo: 'お弁当にも向く',
           createdAt: 104
         },
         {
-          id: 'r5',
-          title: '皮パリチキンソテー',
-          bookName: BOOK_1,
-          page: 60,
-          category: '主菜',
-          mainIngredient: '鶏肉',
-          subIngredients: ['じゃがいも', 'にんにく'],
-          ingredientsDetail: '鶏もも肉 2枚\nじゃがいも 2個\nにんにく 1かけ\n塩 小さじ1/2、オリーブオイル 大さじ1',
-          steps: [
-            '鶏肉に塩こしょうを振り、じゃがいもはくし切りにしてレンジで3分加熱する。',
-            '冷たいフライパンに油・にんにく・鶏肉の皮目を下にして並べる。',
-            '弱めの中火で10分じっくり焼く。',
-            '裏返し、空いたスペースでじゃがいもを3分焼く。'
-          ],
-          memo: '皮目を触らず焼くのがポイント',
-          createdAt: 105
-        },
-        {
-          id: 'r6',
-          title: '鮭とじゃがいものクリーム煮',
-          bookName: BOOK_1,
-          page: 72,
-          category: '主菜',
-          mainIngredient: '鮭',
-          subIngredients: ['じゃがいも', '玉ねぎ'],
-          ingredientsDetail: '生鮭 2切れ\nじゃがいも 2個、玉ねぎ 1/2個\nバター 20g、薄力粉 大さじ2\n牛乳 300ml、コンソメ 小さじ1',
-          steps: [
-            '鮭はひと口大、じゃがいもは薄切り、玉ねぎはくし切りにする。',
-            'バターで鮭を両面焼いて一度取り出す。',
-            '玉ねぎとじゃがいもを炒め、薄力粉を振り入れて炒める。',
-            '牛乳を少しずつ加えて混ぜ、コンソメと鮭を戻して弱火で7分煮る。'
-          ],
-          memo: '牛乳を加えたら沸騰させない',
-          createdAt: 106
-        },
-        {
           id: 'r7',
           title: 'ふわとろニラ玉あんかけ',
           bookName: BOOK_2,
           page: 12,
+          servings: '2人分',
           category: '副菜',
           mainIngredient: '卵',
           subIngredients: ['にら', 'もやし'],
-          ingredientsDetail: '卵 3個\nにら 1/2束\nもやし 1/2袋\n水 150ml、鶏ガラスープの素 小さじ1、片栗粉 大さじ1/2',
+          ingredientsDetail: [
+            '卵 : 3個',
+            'にら : 1/2束',
+            'もやし : 1/2袋',
+            '[A]',
+            '水 : 150ml',
+            '鶏ガラスープの素 : 小さじ1',
+            '片栗粉 : 大さじ1/2',
+            '[/]'
+          ].join('\n'),
           steps: [
-            'にらは4cm幅に切り、卵は溶きほぐす。',
+            'にらは4cm幅に切り、卵は溶きほぐす。Aはよく混ぜておく。',
             '強火で卵を半熟に炒めて皿に取り出す。',
-            'にらともやしを炒め、合わせたあんを加えてとろみをつける。',
+            'にらともやしを炒め、Aを加えてとろみをつける。',
             '卵の上からたっぷりかける。'
           ],
           memo: '卵は半熟のうちに取り出す',
@@ -1374,14 +1551,23 @@
           title: 'ほくほく新じゃがのそぼろ煮',
           bookName: BOOK_2,
           page: 22,
+          servings: '2人分',
           category: '副菜',
           mainIngredient: 'じゃがいも',
           subIngredients: ['ひき肉', '玉ねぎ'],
-          ingredientsDetail: 'じゃがいも 3個\n鶏ひき肉 150g\n玉ねぎ 1/2個\nだし汁 250ml、しょうゆ・みりん 各大さじ2',
+          ingredientsDetail: [
+            'じゃがいも : 3個',
+            '鶏ひき肉 : 150g',
+            '玉ねぎ : 1/2個',
+            '[A]',
+            'だし汁 : 250ml',
+            'しょうゆ、みりん : 各大さじ2',
+            '[/]'
+          ].join('\n'),
           steps: [
             'じゃがいもはひと口大、玉ねぎはくし切りにする。',
             'ひき肉を炒め、色が変わったら野菜を加えて炒め合わせる。',
-            'だし汁と調味料を加え、落としぶたをして12分煮る。',
+            'Aを加え、落としぶたをして12分煮る。',
             '火を止めて5分ほど味をなじませる。'
           ],
           memo: '一度冷ますとさらに味が染みる',
@@ -1392,10 +1578,17 @@
           title: 'カリッと豆腐のチーズステーキ',
           bookName: BOOK_2,
           page: 34,
+          servings: '2人分',
           category: '副菜',
           mainIngredient: '豆腐',
           subIngredients: ['チーズ', 'きのこ'],
-          ingredientsDetail: '木綿豆腐 1丁\nしめじ 1/2パック\nピザ用チーズ 40g\n片栗粉 大さじ2、しょうゆ・みりん 各大さじ1',
+          ingredientsDetail: [
+            '木綿豆腐 : 1丁',
+            'しめじ : 1/2パック',
+            'ピザ用チーズ : 40g',
+            '片栗粉 : 大さじ2',
+            'しょうゆ、みりん : 各大さじ1'
+          ].join('\n'),
           steps: [
             '木綿豆腐を15分水切りし、切って片栗粉をまぶす。',
             '多めの油で豆腐の両面をカリッと焼く。',
@@ -1410,10 +1603,18 @@
           title: 'キャベツと卵のふんわり中華スープ',
           bookName: BOOK_2,
           page: 46,
+          servings: '2人分',
           category: '汁物',
           mainIngredient: 'キャベツ',
           subIngredients: ['卵', 'ねぎ'],
-          ingredientsDetail: 'キャベツ 2枚\n卵 1個\n水 500ml、鶏ガラスープの素 小さじ2\nしょうゆ 小さじ1、ごま油 少々',
+          ingredientsDetail: [
+            'キャベツ : 2枚',
+            '卵 : 1個',
+            '水 : 500ml',
+            '鶏ガラスープの素 : 小さじ2',
+            'しょうゆ : 小さじ1',
+            'ごま油 : 少々'
+          ].join('\n'),
           steps: [
             'キャベツはざく切りにし、卵は溶きほぐす。',
             '鍋に水・鶏ガラスープの素・キャベツを入れて3分煮る。',
@@ -1428,10 +1629,17 @@
           title: '豆腐となめこの赤だし風みそ汁',
           bookName: BOOK_2,
           page: 54,
+          servings: '2人分',
           category: '汁物',
           mainIngredient: '豆腐',
           subIngredients: ['きのこ', 'ねぎ'],
-          ingredientsDetail: '絹ごし豆腐 1/2丁\nなめこ 1袋\nだし汁 500ml\nみそ 大さじ2、小ねぎ 適量',
+          ingredientsDetail: [
+            '絹ごし豆腐 : 1/2丁',
+            'なめこ : 1袋',
+            'だし汁 : 500ml',
+            'みそ : 大さじ2',
+            '小ねぎ : 適量'
+          ].join('\n'),
           steps: [
             '豆腐はさいの目切りにし、なめこはさっと洗う。',
             '鍋にだし汁を沸かし、豆腐となめこを入れて2分煮る。',
@@ -1439,24 +1647,6 @@
           ],
           memo: 'みそを入れたら沸騰させない',
           createdAt: 111
-        },
-        {
-          id: 'r12',
-          title: '具だくさん豚汁',
-          bookName: BOOK_2,
-          page: 68,
-          category: '汁物',
-          mainIngredient: '豚肉',
-          subIngredients: ['じゃがいも', '玉ねぎ', 'ねぎ'],
-          ingredientsDetail: '豚バラ肉 120g\nじゃがいも 1個、玉ねぎ 1/2個、長ねぎ 1/2本\nだし汁 600ml、みそ 大さじ3、ごま油 小さじ1',
-          steps: [
-            '豚肉と野菜を食べやすく切る。',
-            '鍋にごま油を熱し、豚肉と野菜をさっと炒める。',
-            'だし汁を加えてアクを取り、10分煮る。',
-            'みそを溶き入れ、仕上げにねぎを加える。'
-          ],
-          memo: 'ごま油で炒めるとコクが出る',
-          createdAt: 112
         }
       ];
 
@@ -1465,6 +1655,7 @@
         recipes: [],
         activeTab: 'home',
         homeBookFilter: 'all',
+        searchBookFilter: 'all',
         searchText: '',
         selectedMainIngs: [],
         selectedSubIngs: [],
@@ -1477,6 +1668,144 @@
         wakeLockEnabled: false,
         wakeLockSentinel: null
       };
+
+      // =========================================================
+      // 材料パーサー＆2カラム＋合わせ調味料グループ描画（v2.6）
+      // =========================================================
+      function splitIngredientLine(line) {
+        // 「:」「：」「…」「...」「・・・」で材料名と分量に分割
+        var m = line.match(/^(.+?)\s*(?:[:：]|…+|\.{2,}|・{2,})\s*(.+)$/);
+        if (m) {
+          return { name: m[1].trim(), amount: m[2].trim() };
+        }
+        // スペース区切りの末尾に数値・単位・適量等がある場合も分割
+        var m2 = line.match(/^(.+?)\s+((?:各)?[0-9０-９一二三四五六七八九十/／.．〜~-]+.*|適量|少々|各少々|各適量|大さじ.*|小さじ.*|お好みで.*)$/);
+        if (m2) {
+          return { name: m2[1].trim(), amount: m2[2].trim() };
+        }
+        return { name: line.trim(), amount: '' };
+      }
+
+      function parseStructuredIngredients(rawText) {
+        var blocks = [];
+        var groupNames = [];
+        if (!rawText || !String(rawText).trim()) {
+          return { blocks: blocks, groupNames: groupNames };
+        }
+
+        var lines = String(rawText).split(/\r?\n/);
+        var currentGroup = null;
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+
+          // 空行でグループ終了
+          if (!line) {
+            currentGroup = null;
+            continue;
+          }
+
+          // 明示的なグループ終了 [/]
+          if (/^\[\/[^\]]*\]$/.test(line) || /^【\/[^】]*】$/.test(line)) {
+            currentGroup = null;
+            continue;
+          }
+
+          // グループ開始 [A] または 【A】
+          var grpMatch = line.match(/^(?:\[([^\]]+)\]|【([^】]+)】)$/);
+          if (grpMatch) {
+            var label = (grpMatch[1] || grpMatch[2] || '').trim();
+            if (label) {
+              currentGroup = { type: 'group', label: label, items: [] };
+              blocks.push(currentGroup);
+              if (groupNames.indexOf(label) === -1) groupNames.push(label);
+              continue;
+            }
+          }
+
+          var item = splitIngredientLine(line);
+          if (currentGroup) {
+            currentGroup.items.push(item);
+          } else {
+            blocks.push({ type: 'item', name: item.name, amount: item.amount });
+          }
+        }
+
+        return { blocks: blocks, groupNames: groupNames };
+      }
+
+      function renderIngredientRowHtml(item) {
+        return (
+          '<div class="ing-row">' +
+            '<span class="ing-name">' + esc(item.name) + '</span>' +
+            (item.amount ? '<span class="ing-amt">' + esc(item.amount) + '</span>' : '') +
+          '</div>'
+        );
+      }
+
+      function buildIngredientsListHtml(rawText) {
+        var parsed = parseStructuredIngredients(rawText);
+        if (parsed.blocks.length === 0) {
+          return { html: '', groupNames: [] };
+        }
+
+        var html = parsed.blocks.map(function (b) {
+          if (b.type === 'group') {
+            if (!b.items.length) return '';
+            return (
+              '<div class="ing-group-block">' +
+                '<div class="ing-group-badge-col">' +
+                  '<span class="ing-group-badge">' + esc(b.label) + '</span>' +
+                '</div>' +
+                '<div class="ing-group-rows">' +
+                  b.items.map(renderIngredientRowHtml).join('') +
+                '</div>' +
+              '</div>'
+            );
+          }
+          return renderIngredientRowHtml(b);
+        }).join('');
+
+        return { html: html, groupNames: parsed.groupNames };
+      }
+
+      // 手順テキスト中のグループ記号（A, B, C, ★, ● 等）をインラインバッジ化
+      function formatStepTextWithBadges(text, groupNames) {
+        var escaped = esc(text);
+        var symbols = ['★', '●', '◎', '☆', '◆', '■'];
+        var letters = ['A', 'B', 'C', 'D'];
+        var customLabels = [];
+
+        (groupNames || []).forEach(function (g) {
+          var clean = String(g || '').trim();
+          if (!clean) return;
+          if (symbols.indexOf(clean) === -1 && letters.indexOf(clean) === -1 && customLabels.indexOf(clean) === -1) {
+            customLabels.push(clean);
+          }
+        });
+
+        // 1. 記号（★●等）をバッジ化
+        var symRegex = new RegExp('([' + symbols.join('') + '])', 'g');
+        escaped = escaped.replace(symRegex, '<span class="group-ref">$1</span>');
+
+        // 2. 全角ＡＢＣＤを半角扱いしつつ、英単語の一部でない単独の A/B/C/D をバッジ化
+        escaped = escaped.replace(/([ＡＢＣＤ])/g, function (ch) {
+          var half = String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+          return '<span class="group-ref">' + half + '</span>';
+        });
+        escaped = escaped.replace(/(^|[^A-Za-z0-9_])([ABCD])(?![A-Za-z0-9_])/g, '$1<span class="group-ref">$2</span>');
+
+        // 3. カスタムグループ名（例：たれ、合わせ調味料）が材料グループにある場合もバッジ化
+        customLabels.forEach(function (lbl) {
+          var escLbl = esc(lbl).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (escLbl) {
+            var re = new RegExp(escLbl, 'g');
+            escaped = escaped.replace(re, '<span class="group-ref">' + esc(lbl) + '</span>');
+          }
+        });
+
+        return escaped;
+      }
 
       // =========================================================
       // データ正規化・読み込み・保存
@@ -1520,12 +1849,13 @@
           title: String(r.title || '無題のレシピ').trim(),
           bookName: String(r.bookName || r.book || BOOK_1).trim(),
           page: Number(r.page) || 1,
+          servings: String(r.servings || '').trim(),
           category: r.category || '',
           mainIngredient: mainIng || 'その他',
           subIngredients: subArr,
           ingredientsDetail: detailText,
           steps: stepsArr,
-          memo: String(r.memo || '').trim(),
+          memo: String(r.memo || r.point || '').trim(),
           createdAt: Number(r.createdAt) || (Date.now() - idx * 1000)
         };
         normalized.category = inferCategory(normalized);
@@ -1563,6 +1893,10 @@
             var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.recipes) ? parsed.recipes : null);
             if (list && list.length > 0) {
               state.recipes = list.map(normalizeRecipe);
+              // v2.6の代表サンプルが未登録なら先頭に追加してすぐ体感できるようにする
+              if (!state.recipes.some(function (r) { return r.id === 'r0-garibata'; })) {
+                state.recipes.unshift(normalizeRecipe(INITIAL_RECIPES[0], 0));
+              }
               saveRecipes();
             } else {
               state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
@@ -1643,7 +1977,7 @@
       }
 
       // =========================================================
-      // 画面消灯防止（Screen Wake Lock API・完全try/catch保護）
+      // 画面消灯防止（Screen Wake Lock API）
       // =========================================================
       function updateWakeLockUI() {
         var btn = $('btn-wakelock');
@@ -1700,11 +2034,13 @@
         }
       }
 
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible' && state.wakeLockEnabled) {
-          acquireWakeLock(true);
-        }
-      });
+      try {
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && state.wakeLockEnabled) {
+            acquireWakeLock(true);
+          }
+        });
+      } catch (e) {}
 
       // =========================================================
       // おすすめ献立（主菜・副菜・汁物バランス）
@@ -1817,7 +2153,7 @@
         );
       }
 
-      function buildStepsHtml(r, ctx) {
+      function buildStepsHtml(r, ctx, groupNames) {
         var steps = Array.isArray(r.steps) ? r.steps : [];
         if (steps.length === 0) {
           return {
@@ -1839,7 +2175,7 @@
               return (
                 '<button type="button" class="step-item' + (isDone ? ' done' : '') + '" data-step-recipe="' + esc(r.id) + '" data-step-index="' + idx + '" data-step-ctx="' + esc(ctx) + '">' +
                   '<span class="step-badge">' + (isDone ? '✓' : (idx + 1)) + '</span>' +
-                  '<span class="step-text">' + esc(stepText) + '</span>' +
+                  '<span class="step-text">' + formatStepTextWithBadges(stepText, groupNames) + '</span>' +
                 '</button>'
               );
             }).join('') +
@@ -1979,7 +2315,8 @@
           if (s) tagsHtml += '<span class="tag-pill">' + esc(s) + '</span>';
         });
 
-        var stepInfo = buildStepsHtml(cur, 'cook');
+        var ingInfo = buildIngredientsListHtml(cur.ingredientsDetail);
+        var stepInfo = buildStepsHtml(cur, 'cook', ingInfo.groupNames);
 
         areaEl.innerHTML =
           '<div class="flush-left panel-surface">' +
@@ -1987,9 +2324,13 @@
               '<span class="page-badge">' + esc(cur.bookName) + ' / P.' + esc(cur.page) + '</span>' +
               '<button type="button" class="btn-sm-pill tap" data-unpin-one="' + esc(cur.id) + '">固定解除</button>' +
             '</div>' +
-            '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 10px;">' + esc(cur.title) + '</h3>' +
-            '<div class="chip-wrap">' + tagsHtml + '</div>' +
-            (cur.ingredientsDetail ? '<div class="ing-detail-box">' + esc(cur.ingredientsDetail) + '</div>' : '') +
+            '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 8px;">' + esc(cur.title) + '</h3>' +
+            '<div class="chip-wrap" style="margin-bottom: 10px;">' + tagsHtml + '</div>' +
+            '<div class="sec-title" style="margin-top: 6px;">' +
+              '<span class="dot-orange"></span>材料' +
+              (cur.servings ? '<span class="servings-label">' + esc(cur.servings) + '</span>' : '') +
+            '</div>' +
+            (ingInfo.html ? '<div class="ing-list">' + ingInfo.html + '</div>' : '') +
           '</div>' +
 
           '<div class="flush-right panel-surface">' +
@@ -2001,20 +2342,38 @@
               (stepInfo.doneCount > 0 ? '<button type="button" class="btn-sm-pill tap" data-reset-steps="' + esc(cur.id) + '">リセット</button>' : '') +
             '</div>' +
             stepInfo.html +
-          '</div>';
+          '</div>' +
+
+          (cur.memo
+            ? '<div class="flush-left point-card">' +
+                '<div class="point-label"><span class="dot-orange"></span>Point</div>' +
+                '<div class="point-text">' + esc(cur.memo) + '</div>' +
+              '</div>'
+            : '');
       }
 
       // 3. 探す
       function renderSearchTab() {
+        var bookChipsEl = $('search-book-chips');
         var mainEl = $('search-main-chips');
         var subEl = $('search-sub-chips');
         var countEl = $('search-result-count');
         var listEl = $('search-result-list');
         var clearBtn = $('btn-search-clear');
         var inputEl = $('search-text-input');
-        if (!mainEl || !subEl || !countEl || !listEl || !clearBtn || !inputEl) return;
+        if (!bookChipsEl || !mainEl || !subEl || !countEl || !listEl || !clearBtn || !inputEl) return;
 
         inputEl.value = state.searchText;
+
+        var books = getBookNames();
+        var bookFilters = [{ key: 'all', label: 'すべての本' }].concat(books.map(function (b) { return { key: b, label: b }; }));
+        if (state.searchBookFilter !== 'all' && books.indexOf(state.searchBookFilter) === -1) {
+          state.searchBookFilter = 'all';
+        }
+        bookChipsEl.innerHTML = bookFilters.map(function (f) {
+          var act = state.searchBookFilter === f.key ? ' active' : '';
+          return '<button type="button" class="chip tap' + act + '" data-search-book="' + esc(f.key) + '">' + esc(f.label) + '</button>';
+        }).join('');
 
         var mainCounts = {};
         var subCounts = {};
@@ -2039,15 +2398,16 @@
         }).join('');
 
         var q = state.searchText.trim().toLowerCase();
-        var hasFilter = Boolean(q) || state.selectedMainIngs.length > 0 || state.selectedSubIngs.length > 0;
+        var hasFilter = Boolean(q) || state.searchBookFilter !== 'all' || state.selectedMainIngs.length > 0 || state.selectedSubIngs.length > 0;
         clearBtn.classList.toggle('is-hidden', !hasFilter);
 
         var matched = state.recipes.filter(function (r) {
+          if (state.searchBookFilter !== 'all' && r.bookName !== state.searchBookFilter) return false;
           if (state.selectedMainIngs.length > 0 && state.selectedMainIngs.indexOf(r.mainIngredient) === -1) return false;
           var allIngs = [r.mainIngredient].concat(r.subIngredients || []);
           if (!state.selectedSubIngs.every(function (s) { return allIngs.indexOf(s) !== -1; })) return false;
           if (q) {
-            var hay = [r.title, r.bookName, String(r.page), r.category, r.mainIngredient, (r.subIngredients || []).join(' '), r.memo || ''].join(' ').toLowerCase();
+            var hay = [r.title, r.bookName, String(r.page), r.category, r.mainIngredient, (r.subIngredients || []).join(' '), r.ingredientsDetail || '', r.memo || ''].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -2093,6 +2453,7 @@
         if ($('form-book')) $('form-book').value = r.bookName || '';
         if ($('form-page')) $('form-page').value = r.page || 1;
         if ($('form-title')) $('form-title').value = r.title || '';
+        if ($('form-servings')) $('form-servings').value = r.servings || '';
         if ($('form-category')) $('form-category').value = r.category || '主菜';
         if ($('form-main-ing')) $('form-main-ing').value = r.mainIngredient || '';
         if ($('form-sub-ings')) $('form-sub-ings').value = (r.subIngredients || []).join('、');
@@ -2106,8 +2467,8 @@
       // =========================================================
       // 詳細モーダル・設定モーダル
       // =========================================================
-      function renderDetailSteps(r) {
-        var info = buildStepsHtml(r, 'detail');
+      function renderDetailSteps(r, groupNames) {
+        var info = buildStepsHtml(r, 'detail', groupNames);
         var progressEl = $('detail-steps-progress');
         var resetBtn = $('detail-steps-reset');
         var containerEl = $('detail-steps-container');
@@ -2143,24 +2504,36 @@
         if ($('detail-title')) $('detail-title').textContent = r.title;
         updateDetailPinBtn(id);
 
+        var servEl = $('detail-servings');
+        if (servEl) {
+          if (r.servings) {
+            servEl.textContent = r.servings;
+            servEl.classList.remove('is-hidden');
+          } else {
+            servEl.textContent = '';
+            servEl.classList.add('is-hidden');
+          }
+        }
+
         var tagsHtml = '<span class="tag-pill main">' + esc(r.mainIngredient) + '</span>';
         (r.subIngredients || []).forEach(function (s) {
           if (s) tagsHtml += '<span class="tag-pill">' + esc(s) + '</span>';
         });
         if ($('detail-tags')) $('detail-tags').innerHTML = tagsHtml;
 
-        var detailBox = $('detail-ing-detail');
-        if (detailBox) {
-          if (r.ingredientsDetail && r.ingredientsDetail.trim()) {
-            detailBox.textContent = r.ingredientsDetail;
-            detailBox.classList.remove('is-hidden');
+        var ingInfo = buildIngredientsListHtml(r.ingredientsDetail);
+        var ingListEl = $('detail-ing-list');
+        if (ingListEl) {
+          if (ingInfo.html) {
+            ingListEl.innerHTML = ingInfo.html;
+            ingListEl.classList.remove('is-hidden');
           } else {
-            detailBox.textContent = '';
-            detailBox.classList.add('is-hidden');
+            ingListEl.innerHTML = '';
+            ingListEl.classList.add('is-hidden');
           }
         }
 
-        renderDetailSteps(r);
+        renderDetailSteps(r, ingInfo.groupNames);
 
         var memoCard = $('detail-memo-card');
         var memoText = $('detail-memo-text');
@@ -2192,7 +2565,7 @@
       }
 
       // =========================================================
-      // Gemini API モデル自動判別・フォールバック＆写真OCR
+      // Gemini API モデル自動判別・フォールバック＆写真OCR（v2.6強化）
       // =========================================================
       function selectPrioritizedModels(rawModels) {
         var names = [];
@@ -2398,6 +2771,7 @@
 
       on('btn-search-clear', 'click', function () {
         state.searchText = '';
+        state.searchBookFilter = 'all';
         state.selectedMainIngs = [];
         state.selectedSubIngs = [];
         renderSearchTab();
@@ -2417,6 +2791,13 @@
         if (homeBookBtn) {
           state.homeBookFilter = homeBookBtn.getAttribute('data-home-book');
           renderHome();
+          return;
+        }
+
+        var searchBookBtn = e.target.closest('[data-search-book]');
+        if (searchBookBtn) {
+          state.searchBookFilter = searchBookBtn.getAttribute('data-search-book');
+          renderSearchTab();
           return;
         }
 
@@ -2489,8 +2870,9 @@
         if (isNaN(idx)) return;
         var r = state.recipes.find(function (x) { return x.id === state.detailId; });
         if (!r) return;
+        var parsed = parseStructuredIngredients(r.ingredientsDetail);
         toggleStepCheck(r.id, idx);
-        renderDetailSteps(r);
+        renderDetailSteps(r, parsed.groupNames);
         if (state.activeTab === 'cook') renderCookTab();
       });
 
@@ -2498,9 +2880,10 @@
         if (!state.detailId) return;
         var r = state.recipes.find(function (x) { return x.id === state.detailId; });
         if (!r) return;
+        var parsed = parseStructuredIngredients(r.ingredientsDetail);
         state.stepChecks[r.id] = [];
         saveStepChecks();
-        renderDetailSteps(r);
+        renderDetailSteps(r, parsed.groupNames);
         if (state.activeTab === 'cook') renderCookTab();
         showToast('リセットしました');
       });
@@ -2556,6 +2939,7 @@
         var bookName = ($('form-book') ? $('form-book').value.trim() : '') || BOOK_1;
         var page = parseInt($('form-page') ? $('form-page').value : '1', 10) || 1;
         var title = $('form-title') ? $('form-title').value.trim() : '';
+        var servings = $('form-servings') ? $('form-servings').value.trim() : '';
         var category = $('form-category') ? $('form-category').value : '主菜';
         var mainIng = $('form-main-ing') ? $('form-main-ing').value.trim() : '';
         var subRaw = $('form-sub-ings') ? $('form-sub-ings').value.trim() : '';
@@ -2581,6 +2965,7 @@
             target.bookName = bookName;
             target.page = page;
             target.title = title;
+            target.servings = servings;
             target.category = category;
             target.mainIngredient = mainIng;
             target.subIngredients = subList;
@@ -2598,6 +2983,7 @@
             title: title,
             bookName: bookName,
             page: page,
+            servings: servings,
             category: category,
             mainIngredient: mainIng,
             subIngredients: subList,
@@ -2613,7 +2999,7 @@
         }
       });
 
-      // 写真OCR
+      // 写真OCR（合わせ調味料グループ厳密抽出プロンプト）
       on('btn-ocr-pick', 'click', function () {
         var apiKey = safeGet(STORAGE_API_KEY, '').trim();
         if (!apiKey) {
@@ -2645,16 +3031,27 @@
           var imgInline = await readImageAsBase64(file);
           var prompt =
             'このレシピ本の写真から文字を読み取り、以下のJSON形式のみで出力してください。Markdown記号は不要です。\n' +
+            '【厳守ルール】\n' +
+            '1. ingredientsDetailは1行ごとに「材料名 : 分量」の形式で出力してください。\n' +
+            '2. レシピに「A」「B」「C」「★」「●」「たれ」「合わせ調味料」などの合わせ調味料グループや縦線括りがある場合、絶対にグループ記号を消さず、必ず [A] の行で開始し、グループ内の材料を並べ、グループの終わりを [/] の行で閉じて出力してください。\n' +
+            '   例:\n' +
+            '   生ざけ : 2切れ (200g)\n' +
+            '   [A]\n' +
+            '   しょうゆ、酒、みりん : 各大さじ1\n' +
+            '   バター : 10g\n' +
+            '   [/]\n' +
+            '3. steps（作り方）の文章中に出てくる「A」「B」「★」などのグループ記号も絶対に省略せずそのまま残してください。\n' +
             '{\n' +
             '  "title": "レシピ名",\n' +
+            '  "servings": "2人分（不明なら空文字）",\n' +
             '  "book": "本の名前（不明なら空文字）",\n' +
             '  "page": ページ番号の数値（不明なら1）,\n' +
             '  "category": "主菜 または 副菜 または 汁物",\n' +
             '  "mainIngredient": "メイン材料1つ",\n' +
-            '  "ingredients": ["組み合わせ食材1", "食材2"],\n' +
-            '  "ingredientsDetail": ["材料名 分量"],\n' +
+            '  "ingredients": ["検索用の組み合わせ食材1", "食材2"],\n' +
+            '  "ingredientsDetail": "材料名 : 分量 の改行区切り文字列（[A]〜[/]を含む）",\n' +
             '  "steps": ["手順1", "手順2"],\n' +
-            '  "memo": "コツやポイント"\n' +
+            '  "memo": "Pointやコツ（なければ空文字）"\n' +
             '}';
 
           var payload = {
@@ -2683,6 +3080,7 @@
 
           var obj = JSON.parse(clean.slice(start, end + 1));
           if (obj.title && $('form-title')) $('form-title').value = String(obj.title).trim();
+          if (obj.servings && $('form-servings')) $('form-servings').value = String(obj.servings).trim();
           if ((obj.book || obj.bookName) && $('form-book')) $('form-book').value = String(obj.book || obj.bookName).trim();
           if (obj.page && !isNaN(Number(obj.page)) && $('form-page')) $('form-page').value = Number(obj.page);
           if ((obj.category === '主菜' || obj.category === '副菜' || obj.category === '汁物') && $('form-category')) {
@@ -2713,7 +3111,9 @@
             }
           }
 
-          if (obj.memo && $('form-memo')) $('form-memo').value = String(obj.memo).trim();
+          if ((obj.memo || obj.point) && $('form-memo')) {
+            $('form-memo').value = String(obj.memo || obj.point).trim();
+          }
           showToast('読み取り完了 (' + res.model + ')');
         } catch (err) {
           var box = $('api-status-box');
@@ -2782,14 +3182,14 @@
       on('btn-export-json', 'click', function () {
         try {
           var blob = new Blob([JSON.stringify({
-            version: 'v2.5',
+            version: 'v2.6',
             exportedAt: new Date().toISOString(),
             recipes: state.recipes
           }, null, 2)], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'recipe-book-v25.json';
+          a.download = 'recipe-book-v26.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
