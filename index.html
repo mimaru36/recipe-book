@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-title" content="レシピブック" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F3C64F" />
-  <link rel="manifest" href="manifest.json" />
   <title>レシピブック</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F3C64F'/%3E%3Ccircle cx='48' cy='18' r='12' fill='%23F29938'/%3E%3Crect x='14' y='16' width='26' height='32' rx='4' fill='%23FAF8F5'/%3E%3Cpath d='M20 25h14M20 32h14M20 39h9' stroke='%233A322A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
@@ -269,19 +268,12 @@
       line-height: 1.3;
     }
 
-    .menu-item-meta {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-top: 2px;
-    }
-
     .menu-role-pill {
       background: var(--beige);
       color: var(--text);
       font-size: 10px;
       font-weight: 900;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -453,6 +445,31 @@
       opacity: 0.78;
     }
 
+    /* カテゴリー選択ピル（フォーム用） */
+    .cat-segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cat-pill-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--beige);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-radius: 999px;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cat-pill-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--surface);
+    }
+
     /* レシピカード（アイコン・サムネイルなし） */
     .recipe-card {
       background: var(--surface);
@@ -481,19 +498,19 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--sub);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .page-badge {
+    .cat-badge {
       background: var(--mustard);
       color: var(--text);
       font-size: 10px;
       font-weight: 900;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
-    .cat-badge {
+    .servings-badge {
       background: var(--beige);
       color: var(--text);
       font-size: 10px;
@@ -525,13 +542,7 @@
       border-radius: 999px;
     }
 
-    .tag-pill.main {
-      background: rgba(243, 198, 79, 0.45);
-    }
-
-    /* =========================================================
-       材料2カラムリスト＆合わせ調味料グループブロック（v2.6）
-       ========================================================= */
+    /* 材料2カラムリスト＆合わせ調味料グループブロック */
     .ing-list {
       margin-top: 10px;
     }
@@ -662,10 +673,10 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .text-input, .text-area, .select-input {
+    .text-input, .text-area {
       width: 100%;
       background: var(--bg);
       border: 1.5px solid var(--beige);
@@ -675,7 +686,7 @@
       outline: none;
     }
 
-    .text-input:focus, .text-area:focus, .select-input:focus {
+    .text-input:focus, .text-area:focus {
       border-color: var(--orange);
       background: var(--surface);
     }
@@ -688,12 +699,6 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3-1 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
       gap: 10px;
     }
 
@@ -1052,7 +1057,7 @@
           </div>
         </div>
 
-        <div id="home-book-chips" class="chip-scroll"></div>
+        <div id="home-cat-chips" class="chip-scroll"></div>
         <div id="home-recipe-list"></div>
       </section>
 
@@ -1074,19 +1079,14 @@
           <input id="search-text-input" type="text" class="pill-input" placeholder="検索..." />
         </div>
 
-        <div id="search-book-chips" class="chip-scroll"></div>
+        <div id="search-cat-chips" class="chip-scroll"></div>
 
         <div class="flush-right panel-surface">
           <div class="row-between" style="margin-bottom: 10px;">
-            <h3 class="sec-title"><span class="dot-orange"></span>メイン材料</h3>
+            <h3 class="sec-title"><span class="dot-orange"></span>材料タグ</h3>
             <button id="btn-search-clear" type="button" class="tap is-hidden" style="font-size: 12px; font-weight: 800; color: var(--orange);">クリア</button>
           </div>
-          <div id="search-main-chips" class="chip-wrap"></div>
-        </div>
-
-        <div class="flush-left panel-surface">
-          <h3 class="sec-title" style="margin-bottom: 10px;"><span class="dot-orange"></span>組み合わせ食材</h3>
-          <div id="search-sub-chips" class="chip-wrap"></div>
+          <div id="search-tag-chips" class="chip-wrap"></div>
         </div>
 
         <div class="pad-x" style="margin: 12px 0 8px;">
@@ -1109,15 +1109,12 @@
           </div>
 
           <form id="recipe-form">
-            <div class="grid-3-1 field">
-              <div>
-                <label class="field-label" for="form-book">本</label>
-                <input id="form-book" type="text" class="text-input" list="book-name-list" required placeholder="本の名前" />
-                <datalist id="book-name-list"></datalist>
-              </div>
-              <div>
-                <label class="field-label" for="form-page">P</label>
-                <input id="form-page" type="number" min="1" class="text-input" required placeholder="12" />
+            <div class="field">
+              <span class="field-label">カテゴリー</span>
+              <div id="form-cat-segment" class="cat-segment">
+                <button type="button" class="cat-pill-btn active tap" data-form-cat="メイン">メイン</button>
+                <button type="button" class="cat-pill-btn tap" data-form-cat="副菜">副菜</button>
+                <button type="button" class="cat-pill-btn tap" data-form-cat="汁物">汁物</button>
               </div>
             </div>
 
@@ -1132,29 +1129,14 @@
                 <input id="form-servings" type="text" class="text-input" placeholder="2人分" />
               </div>
               <div>
-                <label class="field-label" for="form-category">カテゴリ</label>
-                <select id="form-category" class="select-input">
-                  <option value="主菜">主菜</option>
-                  <option value="副菜">副菜</option>
-                  <option value="汁物">汁物</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid-2 field">
-              <div>
-                <label class="field-label" for="form-main-ing">メイン材料</label>
-                <input id="form-main-ing" type="text" class="text-input" required />
-              </div>
-              <div>
-                <label class="field-label" for="form-sub-ings">材料タグ</label>
-                <input id="form-sub-ings" type="text" class="text-input" placeholder="きのこ、ねぎ" />
+                <label class="field-label" for="form-tags">材料タグ</label>
+                <input id="form-tags" type="text" class="text-input" placeholder="鮭、しめじ" />
               </div>
             </div>
 
             <div class="field">
-              <label class="field-label" for="form-ing-detail">材料・分量</label>
-              <textarea id="form-ing-detail" rows="6" class="text-area" placeholder="生ざけ : 2切れ&#10;[A]&#10;しょうゆ : 大さじ1&#10;[/]"></textarea>
+              <label class="field-label" for="form-ingredients">材料・分量</label>
+              <textarea id="form-ingredients" rows="6" class="text-area" placeholder="生ざけ … 2切れ&#10;[A]&#10;しょうゆ … 大さじ1&#10;[/]"></textarea>
             </div>
 
             <div class="field">
@@ -1163,8 +1145,8 @@
             </div>
 
             <div class="field">
-              <label class="field-label" for="form-memo">ポイント</label>
-              <textarea id="form-memo" rows="2" class="text-area"></textarea>
+              <label class="field-label" for="form-point">Point</label>
+              <textarea id="form-point" rows="2" class="text-area"></textarea>
             </div>
 
             <button id="btn-form-submit" type="submit" class="btn-orange tap" style="width: 100%; padding: 13px;">保存</button>
@@ -1208,7 +1190,7 @@
       <div class="modal-sheet">
         <div class="modal-header">
           <div class="row-between" style="margin-bottom: 10px;">
-            <span id="detail-book-page" style="background: rgba(255,255,255,0.9); font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px;"></span>
+            <span id="detail-cat-badge" style="background: rgba(255,255,255,0.92); font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 999px;"></span>
             <div style="display: flex; align-items: center; gap: 6px;">
               <button id="detail-edit-btn" type="button" class="btn-sm-pill tap" style="background: var(--surface);">編集</button>
               <button id="detail-del-btn" type="button" class="btn-sm-pill tap" style="background: var(--danger); color: var(--surface);">削除</button>
@@ -1219,32 +1201,7 @@
           <button id="detail-pin-btn" type="button" class="btn-white tap" style="width: 100%;">つくるに固定</button>
         </div>
 
-        <div class="modal-body">
-          <div class="flush-left panel-surface">
-            <h3 class="sec-title" style="margin-bottom: 8px;">
-              <span class="dot-orange"></span>材料
-              <span id="detail-servings" class="servings-label is-hidden"></span>
-            </h3>
-            <div id="detail-tags" class="chip-wrap"></div>
-            <div id="detail-ing-list" class="ing-list is-hidden"></div>
-          </div>
-
-          <div class="flush-right panel-surface">
-            <div class="row-between" style="margin-bottom: 10px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <h3 class="sec-title"><span class="dot-orange"></span>作り方</h3>
-                <span id="detail-steps-progress" class="progress-pill is-hidden">0 / 0</span>
-              </div>
-              <button id="detail-steps-reset" type="button" class="btn-sm-pill tap is-hidden">リセット</button>
-            </div>
-            <div id="detail-steps-container"></div>
-          </div>
-
-          <div id="detail-memo-card" class="flush-left point-card is-hidden">
-            <div class="point-label"><span class="dot-orange"></span>Point</div>
-            <div id="detail-memo-text" class="point-text"></div>
-          </div>
-        </div>
+        <div id="detail-modal-body" class="modal-body"></div>
       </div>
     </div>
 
@@ -1255,7 +1212,7 @@
           <div class="row-between">
             <div style="display: flex; align-items: center; gap: 8px;">
               <h2 style="font-size: 18px; font-weight: 900;">設定</h2>
-              <span class="version-badge">v2.6</span>
+              <span class="version-badge">v2.7</span>
             </div>
             <button id="settings-close-btn" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
           </div>
@@ -1365,7 +1322,7 @@
         }
       }
 
-      // ストレージキー（v2.1〜v2.5互換）
+      // ストレージキー（v2.1〜v2.6互換）
       var STORAGE_RECIPES = 'recipe_book_v22_recipes';
       var LEGACY_RECIPES_KEYS = ['recipe_book_v21_recipes', 'recipeBook_recipes', 'recipe_book_recipes'];
       var STORAGE_API_KEY = 'recipe_book_v22_api_key';
@@ -1375,278 +1332,79 @@
       var STORAGE_PINNED = 'recipe_book_v23_pinned_ids';
       var STORAGE_WAKELOCK = 'recipe_book_v23_wakelock_on';
 
-      var BOOK_1 = '毎日のおかず帳';
-      var BOOK_2 = '季節のスープと副菜';
+      var CATEGORIES = ['メイン', '副菜', '汁物'];
 
-      // 初期レシピデータ（先頭に「さけときのこのガリバタしょうゆ炒め」を収録）
+      // 初期サンプルデータ（localStorageが空の場合のみプリロード）
       var INITIAL_RECIPES = [
         {
           id: 'r0-garibata',
           title: 'さけときのこのガリバタしょうゆ炒め',
-          bookName: BOOK_1,
-          page: 10,
+          category: 'メイン',
           servings: '2人分',
-          category: '主菜',
-          mainIngredient: '鮭',
-          subIngredients: ['しめじ', 'バター', 'にんにく'],
-          ingredientsDetail: [
-            '生ざけ : 2切れ (200g)',
-            'しめじ : 1袋',
-            '塩、こしょう : 各少々',
-            '薄力粉 : 大さじ1',
-            'サラダ油 : 小さじ2',
+          tags: ['鮭', 'しめじ', 'バター', 'にんにく'],
+          ingredients: [
+            '生ざけ … 2切れ (200g)',
+            'しめじ … 1袋',
+            '塩、こしょう … 各少々',
+            '薄力粉 … 大さじ1',
+            'サラダ油 … 小さじ2',
             '[A]',
-            'しょうゆ、酒、みりん : 各大さじ1',
-            'バター : 10g',
-            'にんにくチューブ : 2cm',
+            'しょうゆ、酒、みりん … 各大さじ1',
+            'バター … 10g',
+            'にんにくチューブ … 2cm',
             '[/]',
-            'パセリ（みじん切り）、粗びき黒こしょう : 各適量'
+            'パセリ（みじん切り）、粗びき黒こしょう … 各適量'
           ].join('\n'),
           steps: [
             'しめじは石づきを取りほぐす。生ざけはひと口大に切り、塩、こしょうをふって薄力粉をまぶす。Aは合わせておく。',
             'フライパンにサラダ油を中火で熱し、1のさけを両面色よく焼く。ほぼ火が通ったら、しめじを加えて炒め合わせる。',
             '2にAを加えてやさしくからめ、器に盛り、パセリと黒こしょうをふる。'
           ],
-          memo: 'さけの身がくずれないように、炒め合わせる時はやさしく。',
+          point: 'さけの身がくずれないように、炒め合わせる時はやさしく。',
+          createdAt: 300
+        },
+        {
+          id: 'r1-gomaae',
+          title: 'ほうれん草のごま和え',
+          category: '副菜',
+          servings: '2人分',
+          tags: ['ほうれん草', 'ごま'],
+          ingredients: [
+            'ほうれん草 … 1束',
+            '[A]',
+            '白すりごま … 大さじ2',
+            'しょうゆ … 大さじ1',
+            '砂糖 … 大さじ1/2',
+            '[/]'
+          ].join('\n'),
+          steps: [
+            'ほうれん草は塩少々を加えた熱湯でさっとゆで、冷水にとって水気をしっかり絞り、4cm幅に切る。',
+            'ボウルにAを入れてよく混ぜ合わせる。',
+            '食べる直前にほうれん草をAで和えて器に盛る。'
+          ],
+          point: '水気をしっかり絞ると水っぽくならず味がよく絡む。',
           createdAt: 200
         },
         {
-          id: 'r1',
-          title: '鶏もも肉の甘辛照り焼き',
-          bookName: BOOK_1,
-          page: 14,
-          servings: '2人分',
-          category: '主菜',
-          mainIngredient: '鶏肉',
-          subIngredients: ['ねぎ', 'ごま'],
-          ingredientsDetail: [
-            '鶏もも肉 : 1枚 (300g)',
-            '長ねぎ : 1/2本',
-            '[A]',
-            'しょうゆ、みりん、酒 : 各大さじ2',
-            '砂糖 : 大さじ1',
-            '[/]',
-            '白いりごま : 適量'
-          ].join('\n'),
-          steps: [
-            '鶏もも肉は厚い部分に切り込みを入れて均等にする。Aは混ぜ合わせておく。',
-            'フライパンで皮目を下にして中火で4〜5分焼く。',
-            '裏返してふたをし、弱めの中火で3〜4分蒸し焼きにする。',
-            '余分な脂を拭き取り、Aを加えて煮絡める。',
-            '切って器に盛り、ねぎとごまを散らす。'
-          ],
-          memo: '皮目からじっくり焼くとパリッと仕上がる',
-          createdAt: 101
-        },
-        {
-          id: 'r2',
-          title: '豚バラとキャベツの塩バター蒸し',
-          bookName: BOOK_1,
-          page: 24,
-          servings: '2人分',
-          category: '主菜',
-          mainIngredient: '豚肉',
-          subIngredients: ['キャベツ', 'にんにく'],
-          ingredientsDetail: [
-            '豚バラ薄切り肉 : 200g',
-            'キャベツ : 1/4個',
-            'にんにく : 1かけ',
-            '酒 : 大さじ2',
-            '塩 : 小さじ1/3',
-            'バター : 15g'
-          ].join('\n'),
-          steps: [
-            'キャベツはざく切り、豚肉は5cm幅に切る。',
-            'フライパンにキャベツ、豚肉、にんにくを重ね、酒と塩を回しかける。',
-            'ふたをして中火で7分蒸し焼きにする。',
-            'バターをのせて溶かし、黒こしょうを振る。'
-          ],
-          memo: '蒸し時間7分でキャベツが甘くなる',
-          createdAt: 102
-        },
-        {
-          id: 'r3',
-          title: '鮭ときのこのみそバターホイル焼き',
-          bookName: BOOK_1,
-          page: 36,
-          servings: '2人分',
-          category: '主菜',
-          mainIngredient: '鮭',
-          subIngredients: ['きのこ', '玉ねぎ'],
-          ingredientsDetail: [
-            '生鮭 : 2切れ',
-            'しめじ、えのき : 各1/2パック',
-            '玉ねぎ : 1/4個',
-            '[A]',
-            'みそ : 大さじ1',
-            'みりん : 大さじ1',
-            '[/]',
-            'バター : 20g'
-          ].join('\n'),
-          steps: [
-            'アルミホイルに薄切り玉ねぎと鮭をのせる。',
-            'ほぐしたきのこ、合わせたA、バターをのせて包む。',
-            'フライパンに並べて水大さじ3を入れ、ふたをして中火で10〜12分蒸す。'
-          ],
-          memo: 'トースターで15分焼いてもOK',
-          createdAt: 103
-        },
-        {
-          id: 'r4',
-          title: '豚ロースのチーズポークチャップ',
-          bookName: BOOK_1,
-          page: 48,
-          servings: '2人分',
-          category: '主菜',
-          mainIngredient: '豚肉',
-          subIngredients: ['チーズ', '玉ねぎ'],
-          ingredientsDetail: [
-            '豚ロース肉 : 250g',
-            '玉ねぎ : 1/2個',
-            'ピザ用チーズ : 40g',
-            '[A]',
-            'ケチャップ : 大さじ3',
-            'ウスターソース : 大さじ1',
-            '[/]'
-          ].join('\n'),
-          steps: [
-            '玉ねぎは薄切りにし、豚肉に塩こしょうと薄力粉をまぶす。',
-            'フライパンで豚肉と玉ねぎを中火で炒める。',
-            '合わせたAを加えて絡める。',
-            'チーズを散らし、ふたをして弱火で1分溶かす。'
-          ],
-          memo: 'お弁当にも向く',
-          createdAt: 104
-        },
-        {
-          id: 'r7',
-          title: 'ふわとろニラ玉あんかけ',
-          bookName: BOOK_2,
-          page: 12,
-          servings: '2人分',
-          category: '副菜',
-          mainIngredient: '卵',
-          subIngredients: ['にら', 'もやし'],
-          ingredientsDetail: [
-            '卵 : 3個',
-            'にら : 1/2束',
-            'もやし : 1/2袋',
-            '[A]',
-            '水 : 150ml',
-            '鶏ガラスープの素 : 小さじ1',
-            '片栗粉 : 大さじ1/2',
-            '[/]'
-          ].join('\n'),
-          steps: [
-            'にらは4cm幅に切り、卵は溶きほぐす。Aはよく混ぜておく。',
-            '強火で卵を半熟に炒めて皿に取り出す。',
-            'にらともやしを炒め、Aを加えてとろみをつける。',
-            '卵の上からたっぷりかける。'
-          ],
-          memo: '卵は半熟のうちに取り出す',
-          createdAt: 107
-        },
-        {
-          id: 'r8',
-          title: 'ほくほく新じゃがのそぼろ煮',
-          bookName: BOOK_2,
-          page: 22,
-          servings: '2人分',
-          category: '副菜',
-          mainIngredient: 'じゃがいも',
-          subIngredients: ['ひき肉', '玉ねぎ'],
-          ingredientsDetail: [
-            'じゃがいも : 3個',
-            '鶏ひき肉 : 150g',
-            '玉ねぎ : 1/2個',
-            '[A]',
-            'だし汁 : 250ml',
-            'しょうゆ、みりん : 各大さじ2',
-            '[/]'
-          ].join('\n'),
-          steps: [
-            'じゃがいもはひと口大、玉ねぎはくし切りにする。',
-            'ひき肉を炒め、色が変わったら野菜を加えて炒め合わせる。',
-            'Aを加え、落としぶたをして12分煮る。',
-            '火を止めて5分ほど味をなじませる。'
-          ],
-          memo: '一度冷ますとさらに味が染みる',
-          createdAt: 108
-        },
-        {
-          id: 'r9',
-          title: 'カリッと豆腐のチーズステーキ',
-          bookName: BOOK_2,
-          page: 34,
-          servings: '2人分',
-          category: '副菜',
-          mainIngredient: '豆腐',
-          subIngredients: ['チーズ', 'きのこ'],
-          ingredientsDetail: [
-            '木綿豆腐 : 1丁',
-            'しめじ : 1/2パック',
-            'ピザ用チーズ : 40g',
-            '片栗粉 : 大さじ2',
-            'しょうゆ、みりん : 各大さじ1'
-          ].join('\n'),
-          steps: [
-            '木綿豆腐を15分水切りし、切って片栗粉をまぶす。',
-            '多めの油で豆腐の両面をカリッと焼く。',
-            'しめじを炒め、しょうゆとみりんを回しかける。',
-            'チーズをのせてふたをし、とろけさせる。'
-          ],
-          memo: '水切りをしっかりすると崩れにくい',
-          createdAt: 109
-        },
-        {
-          id: 'r10',
-          title: 'キャベツと卵のふんわり中華スープ',
-          bookName: BOOK_2,
-          page: 46,
-          servings: '2人分',
+          id: 'r2-misoshiru',
+          title: '豆腐とわかめのみそ汁',
           category: '汁物',
-          mainIngredient: 'キャベツ',
-          subIngredients: ['卵', 'ねぎ'],
-          ingredientsDetail: [
-            'キャベツ : 2枚',
-            '卵 : 1個',
-            '水 : 500ml',
-            '鶏ガラスープの素 : 小さじ2',
-            'しょうゆ : 小さじ1',
-            'ごま油 : 少々'
-          ].join('\n'),
-          steps: [
-            'キャベツはざく切りにし、卵は溶きほぐす。',
-            '鍋に水・鶏ガラスープの素・キャベツを入れて3分煮る。',
-            'しょうゆで味を調え、溶き卵を細く回し入れる。',
-            '火を止めてごま油を垂らす。'
-          ],
-          memo: '5分で完成',
-          createdAt: 110
-        },
-        {
-          id: 'r11',
-          title: '豆腐となめこの赤だし風みそ汁',
-          bookName: BOOK_2,
-          page: 54,
           servings: '2人分',
-          category: '汁物',
-          mainIngredient: '豆腐',
-          subIngredients: ['きのこ', 'ねぎ'],
-          ingredientsDetail: [
-            '絹ごし豆腐 : 1/2丁',
-            'なめこ : 1袋',
-            'だし汁 : 500ml',
-            'みそ : 大さじ2',
-            '小ねぎ : 適量'
+          tags: ['豆腐', 'わかめ', 'ねぎ'],
+          ingredients: [
+            '絹ごし豆腐 … 1/2丁',
+            '乾燥わかめ … 小さじ2',
+            '長ねぎ … 適量',
+            'だし汁 … 400ml',
+            'みそ … 大さじ1と1/2'
           ].join('\n'),
           steps: [
-            '豆腐はさいの目切りにし、なめこはさっと洗う。',
-            '鍋にだし汁を沸かし、豆腐となめこを入れて2分煮る。',
-            '火を弱めてみそを溶き入れ、ねぎを散らす。'
+            '豆腐はさいの目切り、長ねぎは小口切りにする。',
+            '鍋にだし汁を沸かし、豆腐とわかめを入れて1〜2分煮る。',
+            '火を弱めてみそを溶き入れ、ねぎを散らして火を止める。'
           ],
-          memo: 'みそを入れたら沸騰させない',
-          createdAt: 111
+          point: 'みそを入れたら沸騰させない。',
+          createdAt: 100
         }
       ];
 
@@ -1654,13 +1412,13 @@
       var state = {
         recipes: [],
         activeTab: 'home',
-        homeBookFilter: 'all',
-        searchBookFilter: 'all',
+        homeCatFilter: 'all',
+        searchCatFilter: 'all',
         searchText: '',
-        selectedMainIngs: [],
-        selectedSubIngs: [],
+        selectedTags: [],
         detailId: null,
         editingId: null,
+        formCategory: 'メイン',
         stepChecks: {},
         pinnedIds: [],
         activeCookId: null,
@@ -1670,15 +1428,152 @@
       };
 
       // =========================================================
-      // 材料パーサー＆2カラム＋合わせ調味料グループ描画（v2.6）
+      // カテゴリー正規化・データ互換性（v2.1〜v2.6対応）
+      // =========================================================
+      function normalizeCategory(cat) {
+        var c = String(cat || '').trim();
+        if (c === 'メイン' || c === '主菜') return 'メイン';
+        if (c === '副菜') return '副菜';
+        if (c === '汁物') return '汁物';
+        return 'メイン';
+      }
+
+      function normalizeRecipe(r, idx) {
+        var stepsArr = [];
+        if (Array.isArray(r.steps)) {
+          stepsArr = r.steps.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
+        } else if (typeof r.steps === 'string' && r.steps.trim()) {
+          stepsArr = r.steps.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        }
+
+        // 旧バージョンの mainIngredient + subIngredients を tags に統合
+        var tagsArr = [];
+        if (Array.isArray(r.tags)) {
+          tagsArr = r.tags.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
+        } else {
+          if (r.mainIngredient && String(r.mainIngredient).trim() && String(r.mainIngredient).trim() !== 'その他') {
+            tagsArr.push(String(r.mainIngredient).trim());
+          }
+          var subs = Array.isArray(r.subIngredients) ? r.subIngredients : (Array.isArray(r.ingredients) ? r.ingredients : []);
+          subs.forEach(function (s) {
+            var clean = String(s || '').trim();
+            if (clean && tagsArr.indexOf(clean) === -1) tagsArr.push(clean);
+          });
+        }
+
+        var ingText = '';
+        if (typeof r.ingredients === 'string') {
+          ingText = r.ingredients.trim();
+        } else if (Array.isArray(r.ingredientsDetail)) {
+          ingText = r.ingredientsDetail.map(function (s) { return String(s || '').trim(); }).filter(Boolean).join('\n');
+        } else if (typeof r.ingredientsDetail === 'string') {
+          ingText = r.ingredientsDetail.trim();
+        }
+
+        return {
+          id: r.id || ('r-' + Date.now() + '-' + idx),
+          title: String(r.title || '無題のレシピ').trim(),
+          category: normalizeCategory(r.category),
+          servings: String(r.servings || '').trim(),
+          tags: tagsArr,
+          ingredients: ingText,
+          steps: stepsArr,
+          point: String(r.point != null ? r.point : (r.memo || '')).trim(),
+          createdAt: Number(r.createdAt) || (Date.now() - idx * 1000)
+        };
+      }
+
+      function saveRecipes() {
+        safeSet(STORAGE_RECIPES, JSON.stringify(state.recipes));
+      }
+
+      function saveStepChecks() {
+        safeSet(STORAGE_CHECKS, JSON.stringify(state.stepChecks));
+      }
+
+      function savePinned() {
+        safeSet(STORAGE_PINNED, JSON.stringify(state.pinnedIds));
+        updateCookBadge();
+      }
+
+      function loadAllData() {
+        var raw = safeGet(STORAGE_RECIPES, '');
+        if (!raw) {
+          for (var i = 0; i < LEGACY_RECIPES_KEYS.length; i++) {
+            var legacy = safeGet(LEGACY_RECIPES_KEYS[i], '');
+            if (legacy) {
+              raw = legacy;
+              break;
+            }
+          }
+        }
+
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.recipes) ? parsed.recipes : null);
+            if (list && list.length > 0) {
+              state.recipes = list.map(normalizeRecipe);
+              saveRecipes();
+            } else {
+              state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
+              saveRecipes();
+            }
+          } catch (e) {
+            state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
+            saveRecipes();
+          }
+        } else {
+          state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
+          saveRecipes();
+        }
+
+        if (!safeGet(STORAGE_API_KEY, '')) {
+          for (var k = 0; k < LEGACY_API_KEYS.length; k++) {
+            var oldKey = safeGet(LEGACY_API_KEYS[k], '');
+            if (oldKey) {
+              safeSet(STORAGE_API_KEY, oldKey);
+              break;
+            }
+          }
+        }
+
+        try {
+          var checksRaw = safeGet(STORAGE_CHECKS, '');
+          if (checksRaw) {
+            var parsedChecks = JSON.parse(checksRaw);
+            if (parsedChecks && typeof parsedChecks === 'object') state.stepChecks = parsedChecks;
+          }
+        } catch (e) {
+          state.stepChecks = {};
+        }
+
+        try {
+          var pinnedRaw = safeGet(STORAGE_PINNED, '');
+          if (pinnedRaw) {
+            var parsedPin = JSON.parse(pinnedRaw);
+            if (Array.isArray(parsedPin)) {
+              state.pinnedIds = parsedPin.filter(function (id) {
+                return state.recipes.some(function (r) { return r.id === id; });
+              });
+            }
+          }
+        } catch (e) {
+          state.pinnedIds = [];
+        }
+
+        if (state.pinnedIds.length > 0) state.activeCookId = state.pinnedIds[0];
+        state.wakeLockEnabled = safeGet(STORAGE_WAKELOCK, 'false') === 'true';
+      }
+
+      // =========================================================
+      // 材料パーサー＆2カラム＋合わせ調味料グループ描画
       // =========================================================
       function splitIngredientLine(line) {
-        // 「:」「：」「…」「...」「・・・」で材料名と分量に分割
         var m = line.match(/^(.+?)\s*(?:[:：]|…+|\.{2,}|・{2,})\s*(.+)$/);
         if (m) {
           return { name: m[1].trim(), amount: m[2].trim() };
         }
-        // スペース区切りの末尾に数値・単位・適量等がある場合も分割
         var m2 = line.match(/^(.+?)\s+((?:各)?[0-9０-９一二三四五六七八九十/／.．〜~-]+.*|適量|少々|各少々|各適量|大さじ.*|小さじ.*|お好みで.*)$/);
         if (m2) {
           return { name: m2[1].trim(), amount: m2[2].trim() };
@@ -1698,20 +1593,16 @@
 
         for (var i = 0; i < lines.length; i++) {
           var line = lines[i].trim();
-
-          // 空行でグループ終了
           if (!line) {
             currentGroup = null;
             continue;
           }
 
-          // 明示的なグループ終了 [/]
           if (/^\[\/[^\]]*\]$/.test(line) || /^【\/[^】]*】$/.test(line)) {
             currentGroup = null;
             continue;
           }
 
-          // グループ開始 [A] または 【A】
           var grpMatch = line.match(/^(?:\[([^\]]+)\]|【([^】]+)】)$/);
           if (grpMatch) {
             var label = (grpMatch[1] || grpMatch[2] || '').trim();
@@ -1769,7 +1660,6 @@
         return { html: html, groupNames: parsed.groupNames };
       }
 
-      // 手順テキスト中のグループ記号（A, B, C, ★, ● 等）をインラインバッジ化
       function formatStepTextWithBadges(text, groupNames) {
         var escaped = esc(text);
         var symbols = ['★', '●', '◎', '☆', '◆', '■'];
@@ -1784,18 +1674,15 @@
           }
         });
 
-        // 1. 記号（★●等）をバッジ化
         var symRegex = new RegExp('([' + symbols.join('') + '])', 'g');
         escaped = escaped.replace(symRegex, '<span class="group-ref">$1</span>');
 
-        // 2. 全角ＡＢＣＤを半角扱いしつつ、英単語の一部でない単独の A/B/C/D をバッジ化
         escaped = escaped.replace(/([ＡＢＣＤ])/g, function (ch) {
           var half = String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
           return '<span class="group-ref">' + half + '</span>';
         });
         escaped = escaped.replace(/(^|[^A-Za-z0-9_])([ABCD])(?![A-Za-z0-9_])/g, '$1<span class="group-ref">$2</span>');
 
-        // 3. カスタムグループ名（例：たれ、合わせ調味料）が材料グループにある場合もバッジ化
         customLabels.forEach(function (lbl) {
           var escLbl = esc(lbl).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           if (escLbl) {
@@ -1807,146 +1694,63 @@
         return escaped;
       }
 
-      // =========================================================
-      // データ正規化・読み込み・保存
-      // =========================================================
-      function inferCategory(r) {
-        if (r.category === '主菜' || r.category === '副菜' || r.category === '汁物') return r.category;
-        var title = String(r.title || '');
-        if (/スープ|みそ汁|味噌汁|豚汁|汁|ポタージュ/.test(title)) return '汁物';
-        if (/鶏|豚|牛|鮭|さけ|魚|ひき肉/.test(String(r.mainIngredient || ''))) return '主菜';
-        return '副菜';
-      }
+      // 共通レシピ詳細ボディ描画（詳細モーダル・つくるタブ共通）
+      function buildRecipeDetailBodyHtml(r, ctx, includeHeaderCard) {
+        var tagsHtml = (r.tags || []).map(function (t) {
+          return '<span class="tag-pill">' + esc(t) + '</span>';
+        }).join('');
 
-      function normalizeRecipe(r, idx) {
-        var stepsArr = [];
-        if (Array.isArray(r.steps)) {
-          stepsArr = r.steps.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
-        } else if (typeof r.steps === 'string' && r.steps.trim()) {
-          stepsArr = r.steps.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-        }
+        var ingInfo = buildIngredientsListHtml(r.ingredients);
+        var stepInfo = buildStepsHtml(r, ctx, ingInfo.groupNames);
 
-        var subArr = [];
-        if (Array.isArray(r.subIngredients)) {
-          subArr = r.subIngredients.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
-        } else if (Array.isArray(r.ingredients)) {
-          subArr = r.ingredients.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
-        }
-
-        var mainIng = String(r.mainIngredient || '').trim();
-        if (!mainIng && subArr.length > 0) mainIng = subArr.shift();
-        subArr = subArr.filter(function (s) { return s !== mainIng; });
-
-        var detailText = '';
-        if (Array.isArray(r.ingredientsDetail)) {
-          detailText = r.ingredientsDetail.map(function (s) { return String(s || '').trim(); }).filter(Boolean).join('\n');
-        } else if (typeof r.ingredientsDetail === 'string') {
-          detailText = r.ingredientsDetail.trim();
-        }
-
-        var normalized = {
-          id: r.id || ('r-' + Date.now() + '-' + idx),
-          title: String(r.title || '無題のレシピ').trim(),
-          bookName: String(r.bookName || r.book || BOOK_1).trim(),
-          page: Number(r.page) || 1,
-          servings: String(r.servings || '').trim(),
-          category: r.category || '',
-          mainIngredient: mainIng || 'その他',
-          subIngredients: subArr,
-          ingredientsDetail: detailText,
-          steps: stepsArr,
-          memo: String(r.memo || r.point || '').trim(),
-          createdAt: Number(r.createdAt) || (Date.now() - idx * 1000)
-        };
-        normalized.category = inferCategory(normalized);
-        return normalized;
-      }
-
-      function saveRecipes() {
-        safeSet(STORAGE_RECIPES, JSON.stringify(state.recipes));
-      }
-
-      function saveStepChecks() {
-        safeSet(STORAGE_CHECKS, JSON.stringify(state.stepChecks));
-      }
-
-      function savePinned() {
-        safeSet(STORAGE_PINNED, JSON.stringify(state.pinnedIds));
-        updateCookBadge();
-      }
-
-      function loadAllData() {
-        var raw = safeGet(STORAGE_RECIPES, '');
-        if (!raw) {
-          for (var i = 0; i < LEGACY_RECIPES_KEYS.length; i++) {
-            var legacy = safeGet(LEGACY_RECIPES_KEYS[i], '');
-            if (legacy) {
-              raw = legacy;
-              break;
-            }
-          }
-        }
-
-        if (raw) {
-          try {
-            var parsed = JSON.parse(raw);
-            var list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.recipes) ? parsed.recipes : null);
-            if (list && list.length > 0) {
-              state.recipes = list.map(normalizeRecipe);
-              // v2.6の代表サンプルが未登録なら先頭に追加してすぐ体感できるようにする
-              if (!state.recipes.some(function (r) { return r.id === 'r0-garibata'; })) {
-                state.recipes.unshift(normalizeRecipe(INITIAL_RECIPES[0], 0));
-              }
-              saveRecipes();
-            } else {
-              state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
-              saveRecipes();
-            }
-          } catch (e) {
-            state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
-            saveRecipes();
-          }
+        var topCardHtml = '';
+        if (includeHeaderCard) {
+          topCardHtml =
+            '<div class="flush-left panel-surface">' +
+              '<div class="row-between" style="margin-bottom: 8px;">' +
+                '<span class="cat-badge">' + esc(r.category) + '</span>' +
+                '<button type="button" class="btn-sm-pill tap" data-unpin-one="' + esc(r.id) + '">固定解除</button>' +
+              '</div>' +
+              '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 8px;">' + esc(r.title) + '</h3>' +
+              (tagsHtml ? '<div class="chip-wrap" style="margin-bottom: 10px;">' + tagsHtml + '</div>' : '') +
+              '<div class="sec-title" style="margin-top: 6px;">' +
+                '<span class="dot-orange"></span>材料' +
+                (r.servings ? '<span class="servings-label">' + esc(r.servings) + '</span>' : '') +
+              '</div>' +
+              (ingInfo.html ? '<div class="ing-list">' + ingInfo.html + '</div>' : '<div style="font-size: 13px; color: var(--sub); margin-top: 6px;">まだありません</div>') +
+            '</div>';
         } else {
-          state.recipes = INITIAL_RECIPES.map(normalizeRecipe);
-          saveRecipes();
+          topCardHtml =
+            '<div class="flush-left panel-surface">' +
+              '<h3 class="sec-title" style="margin-bottom: 8px;">' +
+                '<span class="dot-orange"></span>材料' +
+                (r.servings ? '<span class="servings-label">' + esc(r.servings) + '</span>' : '') +
+              '</h3>' +
+              (tagsHtml ? '<div class="chip-wrap" style="margin-bottom: 6px;">' + tagsHtml + '</div>' : '') +
+              (ingInfo.html ? '<div class="ing-list">' + ingInfo.html + '</div>' : '<div style="font-size: 13px; color: var(--sub); margin-top: 6px;">まだありません</div>') +
+            '</div>';
         }
 
-        if (!safeGet(STORAGE_API_KEY, '')) {
-          for (var k = 0; k < LEGACY_API_KEYS.length; k++) {
-            var oldKey = safeGet(LEGACY_API_KEYS[k], '');
-            if (oldKey) {
-              safeSet(STORAGE_API_KEY, oldKey);
-              break;
-            }
-          }
-        }
+        var stepsCardHtml =
+          '<div class="flush-right panel-surface">' +
+            '<div class="row-between" style="margin-bottom: 10px;">' +
+              '<div style="display: flex; align-items: center; gap: 8px;">' +
+                '<h3 class="sec-title"><span class="dot-orange"></span>作り方</h3>' +
+                (stepInfo.progressText ? '<span class="progress-pill' + (stepInfo.allDone ? ' all-done' : '') + '">' + esc(stepInfo.progressText) + '</span>' : '') +
+              '</div>' +
+              (stepInfo.doneCount > 0 ? '<button type="button" class="btn-sm-pill tap" data-reset-steps="' + esc(r.id) + '" data-reset-ctx="' + esc(ctx) + '">リセット</button>' : '') +
+            '</div>' +
+            stepInfo.html +
+          '</div>';
 
-        try {
-          var checksRaw = safeGet(STORAGE_CHECKS, '');
-          if (checksRaw) {
-            var parsedChecks = JSON.parse(checksRaw);
-            if (parsedChecks && typeof parsedChecks === 'object') state.stepChecks = parsedChecks;
-          }
-        } catch (e) {
-          state.stepChecks = {};
-        }
+        var pointCardHtml = r.point
+          ? '<div class="flush-left point-card">' +
+              '<div class="point-label"><span class="dot-orange"></span>Point</div>' +
+              '<div class="point-text">' + esc(r.point) + '</div>' +
+            '</div>'
+          : '';
 
-        try {
-          var pinnedRaw = safeGet(STORAGE_PINNED, '');
-          if (pinnedRaw) {
-            var parsedPin = JSON.parse(pinnedRaw);
-            if (Array.isArray(parsedPin)) {
-              state.pinnedIds = parsedPin.filter(function (id) {
-                return state.recipes.some(function (r) { return r.id === id; });
-              });
-            }
-          }
-        } catch (e) {
-          state.pinnedIds = [];
-        }
-
-        if (state.pinnedIds.length > 0) state.activeCookId = state.pinnedIds[0];
-        state.wakeLockEnabled = safeGet(STORAGE_WAKELOCK, 'false') === 'true';
+        return topCardHtml + stepsCardHtml + pointCardHtml;
       }
 
       // =========================================================
@@ -2043,7 +1847,7 @@
       } catch (e) {}
 
       // =========================================================
-      // おすすめ献立（主菜・副菜・汁物バランス）
+      // おすすめ献立（メイン・副菜・汁物から各1品）
       // =========================================================
       function shuffleArray(arr) {
         var a = arr.slice();
@@ -2062,7 +1866,7 @@
           state.recommendedIds = [];
           return;
         }
-        var mains = shuffleArray(all.filter(function (r) { return r.category === '主菜'; }));
+        var mains = shuffleArray(all.filter(function (r) { return r.category === 'メイン'; }));
         var sides = shuffleArray(all.filter(function (r) { return r.category === '副菜'; }));
         var soups = shuffleArray(all.filter(function (r) { return r.category === '汁物'; }));
 
@@ -2081,7 +1885,7 @@
       }
 
       // =========================================================
-      // 固定（ピン留め）＆共通描画パーツ
+      // 固定（ピン留め）・カード・ステップ描画
       // =========================================================
       function isPinned(id) {
         return state.pinnedIds.indexOf(id) !== -1;
@@ -2112,35 +1916,20 @@
         badge.classList.toggle('is-hidden', count === 0);
       }
 
-      function getBookNames() {
-        var map = {};
-        var list = [];
-        state.recipes.forEach(function (r) {
-          var b = (r.bookName || '').trim();
-          if (b && !map[b]) {
-            map[b] = true;
-            list.push(b);
-          }
-        });
-        return list;
-      }
-
       function renderRecipeCard(r, index) {
         var flushClass = index % 2 === 0 ? 'flush-left' : 'flush-right';
         var pinned = isPinned(r.id);
-        var tagsHtml = '<span class="tag-pill main">' + esc(r.mainIngredient) + '</span>';
-        (r.subIngredients || []).forEach(function (sub) {
-          if (sub) tagsHtml += '<span class="tag-pill">' + esc(sub) + '</span>';
-        });
+        var tagsHtml = (r.tags || []).map(function (t) {
+          return '<span class="tag-pill">' + esc(t) + '</span>';
+        }).join('');
 
         return (
           '<div class="recipe-card tap ' + flushClass + '" data-recipe-id="' + esc(r.id) + '">' +
             '<div class="card-top-row">' +
               '<div style="flex: 1; min-width: 0;">' +
                 '<div class="card-meta">' +
-                  '<span>' + esc(r.bookName) + '</span>' +
-                  '<span class="page-badge">P.' + esc(r.page) + '</span>' +
                   '<span class="cat-badge">' + esc(r.category) + '</span>' +
+                  (r.servings ? '<span class="servings-badge">' + esc(r.servings) + '</span>' : '') +
                 '</div>' +
                 '<div class="card-title">' + esc(r.title) + '</div>' +
               '</div>' +
@@ -2148,7 +1937,7 @@
                 (pinned ? '固定中' : '固定') +
               '</button>' +
             '</div>' +
-            '<div class="card-tags">' + tagsHtml + '</div>' +
+            (tagsHtml ? '<div class="card-tags">' + tagsHtml + '</div>' : '') +
           '</div>'
         );
       }
@@ -2228,7 +2017,7 @@
       // 1. ホーム
       function renderHome() {
         var menuEl = $('home-menu-list');
-        var chipsEl = $('home-book-chips');
+        var chipsEl = $('home-cat-chips');
         var listEl = $('home-recipe-list');
         if (!menuEl || !chipsEl || !listEl) return;
 
@@ -2247,32 +2036,26 @@
           ? recRecipes.map(function (r) {
               return (
                 '<button type="button" class="menu-item-btn tap" data-recipe-id="' + esc(r.id) + '">' +
-                  '<div style="min-width: 0;">' +
-                    '<div class="menu-item-title">' + esc(r.title) + '</div>' +
-                    '<div class="menu-item-meta">' + esc(r.bookName) + ' P.' + esc(r.page) + '</div>' +
-                  '</div>' +
+                  '<div class="menu-item-title" style="min-width: 0;">' + esc(r.title) + '</div>' +
                   '<span class="menu-role-pill">' + esc(r.category) + '</span>' +
                 '</button>'
               );
             }).join('')
           : '<div style="font-size: 12px; padding: 8px;">まだありません</div>';
 
-        var books = getBookNames();
-        var bookFilters = [{ key: 'all', label: 'すべて' }].concat(books.map(function (b) { return { key: b, label: b }; }));
-        if (state.homeBookFilter !== 'all' && books.indexOf(state.homeBookFilter) === -1) {
-          state.homeBookFilter = 'all';
-        }
+        var catFilters = [{ key: 'all', label: 'すべて' }].concat(
+          CATEGORIES.map(function (c) { return { key: c, label: c }; })
+        );
 
-        chipsEl.innerHTML = bookFilters.map(function (f) {
-          var act = state.homeBookFilter === f.key ? ' active' : '';
-          return '<button type="button" class="chip tap' + act + '" data-home-book="' + esc(f.key) + '">' + esc(f.label) + '</button>';
+        chipsEl.innerHTML = catFilters.map(function (f) {
+          var act = state.homeCatFilter === f.key ? ' active' : '';
+          return '<button type="button" class="chip tap' + act + '" data-home-cat="' + esc(f.key) + '">' + esc(f.label) + '</button>';
         }).join('');
 
         var filtered = state.recipes.filter(function (r) {
-          return state.homeBookFilter === 'all' || r.bookName === state.homeBookFilter;
+          return state.homeCatFilter === 'all' || r.category === state.homeCatFilter;
         }).sort(function (a, b) {
-          if (a.bookName !== b.bookName) return a.bookName.localeCompare(b.bookName, 'ja');
-          return (Number(a.page) || 9999) - (Number(b.page) || 9999);
+          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
         });
 
         listEl.innerHTML = filtered.length
@@ -2310,104 +2093,57 @@
         }).join('');
 
         var cur = pinnedRecipes.find(function (r) { return r.id === state.activeCookId; }) || pinnedRecipes[0];
-        var tagsHtml = '<span class="tag-pill main">' + esc(cur.mainIngredient) + '</span>';
-        (cur.subIngredients || []).forEach(function (s) {
-          if (s) tagsHtml += '<span class="tag-pill">' + esc(s) + '</span>';
-        });
-
-        var ingInfo = buildIngredientsListHtml(cur.ingredientsDetail);
-        var stepInfo = buildStepsHtml(cur, 'cook', ingInfo.groupNames);
-
-        areaEl.innerHTML =
-          '<div class="flush-left panel-surface">' +
-            '<div class="row-between" style="margin-bottom: 8px;">' +
-              '<span class="page-badge">' + esc(cur.bookName) + ' / P.' + esc(cur.page) + '</span>' +
-              '<button type="button" class="btn-sm-pill tap" data-unpin-one="' + esc(cur.id) + '">固定解除</button>' +
-            '</div>' +
-            '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 8px;">' + esc(cur.title) + '</h3>' +
-            '<div class="chip-wrap" style="margin-bottom: 10px;">' + tagsHtml + '</div>' +
-            '<div class="sec-title" style="margin-top: 6px;">' +
-              '<span class="dot-orange"></span>材料' +
-              (cur.servings ? '<span class="servings-label">' + esc(cur.servings) + '</span>' : '') +
-            '</div>' +
-            (ingInfo.html ? '<div class="ing-list">' + ingInfo.html + '</div>' : '') +
-          '</div>' +
-
-          '<div class="flush-right panel-surface">' +
-            '<div class="row-between" style="margin-bottom: 10px;">' +
-              '<div style="display: flex; align-items: center; gap: 8px;">' +
-                '<h3 class="sec-title"><span class="dot-orange"></span>作り方</h3>' +
-                (stepInfo.progressText ? '<span class="progress-pill' + (stepInfo.allDone ? ' all-done' : '') + '">' + esc(stepInfo.progressText) + '</span>' : '') +
-              '</div>' +
-              (stepInfo.doneCount > 0 ? '<button type="button" class="btn-sm-pill tap" data-reset-steps="' + esc(cur.id) + '">リセット</button>' : '') +
-            '</div>' +
-            stepInfo.html +
-          '</div>' +
-
-          (cur.memo
-            ? '<div class="flush-left point-card">' +
-                '<div class="point-label"><span class="dot-orange"></span>Point</div>' +
-                '<div class="point-text">' + esc(cur.memo) + '</div>' +
-              '</div>'
-            : '');
+        areaEl.innerHTML = buildRecipeDetailBodyHtml(cur, 'cook', true);
       }
 
       // 3. 探す
       function renderSearchTab() {
-        var bookChipsEl = $('search-book-chips');
-        var mainEl = $('search-main-chips');
-        var subEl = $('search-sub-chips');
+        var catChipsEl = $('search-cat-chips');
+        var tagEl = $('search-tag-chips');
         var countEl = $('search-result-count');
         var listEl = $('search-result-list');
         var clearBtn = $('btn-search-clear');
         var inputEl = $('search-text-input');
-        if (!bookChipsEl || !mainEl || !subEl || !countEl || !listEl || !clearBtn || !inputEl) return;
+        if (!catChipsEl || !tagEl || !countEl || !listEl || !clearBtn || !inputEl) return;
 
         inputEl.value = state.searchText;
 
-        var books = getBookNames();
-        var bookFilters = [{ key: 'all', label: 'すべての本' }].concat(books.map(function (b) { return { key: b, label: b }; }));
-        if (state.searchBookFilter !== 'all' && books.indexOf(state.searchBookFilter) === -1) {
-          state.searchBookFilter = 'all';
-        }
-        bookChipsEl.innerHTML = bookFilters.map(function (f) {
-          var act = state.searchBookFilter === f.key ? ' active' : '';
-          return '<button type="button" class="chip tap' + act + '" data-search-book="' + esc(f.key) + '">' + esc(f.label) + '</button>';
+        var catFilters = [{ key: 'all', label: 'すべて' }].concat(
+          CATEGORIES.map(function (c) { return { key: c, label: c }; })
+        );
+        catChipsEl.innerHTML = catFilters.map(function (f) {
+          var act = state.searchCatFilter === f.key ? ' active' : '';
+          return '<button type="button" class="chip tap' + act + '" data-search-cat="' + esc(f.key) + '">' + esc(f.label) + '</button>';
         }).join('');
 
-        var mainCounts = {};
-        var subCounts = {};
+        var tagCounts = {};
         state.recipes.forEach(function (r) {
-          if (r.mainIngredient) mainCounts[r.mainIngredient] = (mainCounts[r.mainIngredient] || 0) + 1;
-          (r.subIngredients || []).forEach(function (s) {
-            if (s) subCounts[s] = (subCounts[s] || 0) + 1;
+          (r.tags || []).forEach(function (t) {
+            if (t) tagCounts[t] = (tagCounts[t] || 0) + 1;
           });
         });
 
-        var mainKeys = Object.keys(mainCounts).sort(function (a, b) { return mainCounts[b] - mainCounts[a] || a.localeCompare(b, 'ja'); });
-        var subKeys = Object.keys(subCounts).sort(function (a, b) { return subCounts[b] - subCounts[a] || a.localeCompare(b, 'ja'); });
+        var tagKeys = Object.keys(tagCounts).sort(function (a, b) {
+          return tagCounts[b] - tagCounts[a] || a.localeCompare(b, 'ja');
+        });
 
-        mainEl.innerHTML = mainKeys.map(function (k) {
-          var act = state.selectedMainIngs.indexOf(k) !== -1 ? ' active' : '';
-          return '<button type="button" class="chip tap' + act + '" data-pick-main="' + esc(k) + '">' + esc(k) + ' <span class="chip-count">' + mainCounts[k] + '</span></button>';
-        }).join('');
-
-        subEl.innerHTML = subKeys.map(function (k) {
-          var act = state.selectedSubIngs.indexOf(k) !== -1 ? ' active' : '';
-          return '<button type="button" class="chip tap' + act + '" data-pick-sub="' + esc(k) + '">' + esc(k) + ' <span class="chip-count">' + subCounts[k] + '</span></button>';
-        }).join('');
+        tagEl.innerHTML = tagKeys.length
+          ? tagKeys.map(function (k) {
+              var act = state.selectedTags.indexOf(k) !== -1 ? ' active' : '';
+              return '<button type="button" class="chip tap' + act + '" data-pick-tag="' + esc(k) + '">' + esc(k) + ' <span class="chip-count">' + tagCounts[k] + '</span></button>';
+            }).join('')
+          : '<span style="font-size: 12px; color: var(--sub);">なし</span>';
 
         var q = state.searchText.trim().toLowerCase();
-        var hasFilter = Boolean(q) || state.searchBookFilter !== 'all' || state.selectedMainIngs.length > 0 || state.selectedSubIngs.length > 0;
+        var hasFilter = Boolean(q) || state.searchCatFilter !== 'all' || state.selectedTags.length > 0;
         clearBtn.classList.toggle('is-hidden', !hasFilter);
 
         var matched = state.recipes.filter(function (r) {
-          if (state.searchBookFilter !== 'all' && r.bookName !== state.searchBookFilter) return false;
-          if (state.selectedMainIngs.length > 0 && state.selectedMainIngs.indexOf(r.mainIngredient) === -1) return false;
-          var allIngs = [r.mainIngredient].concat(r.subIngredients || []);
-          if (!state.selectedSubIngs.every(function (s) { return allIngs.indexOf(s) !== -1; })) return false;
+          if (state.searchCatFilter !== 'all' && r.category !== state.searchCatFilter) return false;
+          var rTags = r.tags || [];
+          if (!state.selectedTags.every(function (t) { return rTags.indexOf(t) !== -1; })) return false;
           if (q) {
-            var hay = [r.title, r.bookName, String(r.page), r.category, r.mainIngredient, (r.subIngredients || []).join(' '), r.ingredientsDetail || '', r.memo || ''].join(' ').toLowerCase();
+            var hay = [r.title, r.category, r.servings || '', rTags.join(' '), r.ingredients || '', r.point || ''].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -2420,13 +2156,15 @@
       }
 
       // 4. 登録（新規・編集両対応）
-      function renderAddTab() {
-        var dl = $('book-name-list');
-        if (dl) {
-          dl.innerHTML = getBookNames().map(function (b) {
-            return '<option value="' + esc(b) + '"></option>';
-          }).join('');
+      function setFormCategory(cat) {
+        state.formCategory = normalizeCategory(cat);
+        var btns = document.querySelectorAll('[data-form-cat]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-form-cat') === state.formCategory);
         }
+      }
+
+      function renderAddTab() {
         var isEdit = Boolean(state.editingId);
         var titleEl = $('form-mode-title');
         var cancelBtn = $('btn-form-cancel-edit');
@@ -2437,10 +2175,12 @@
         if (cancelBtn) cancelBtn.classList.toggle('is-hidden', !isEdit);
         if (ocrBox) ocrBox.classList.toggle('is-hidden', isEdit);
         if (submitBtn) submitBtn.textContent = isEdit ? '更新' : '保存';
+        setFormCategory(state.formCategory);
       }
 
       function resetFormToNew() {
         state.editingId = null;
+        state.formCategory = 'メイン';
         var form = $('recipe-form');
         if (form) form.reset();
         renderAddTab();
@@ -2450,16 +2190,13 @@
         var r = state.recipes.find(function (x) { return x.id === recipeId; });
         if (!r) return;
         state.editingId = r.id;
-        if ($('form-book')) $('form-book').value = r.bookName || '';
-        if ($('form-page')) $('form-page').value = r.page || 1;
+        state.formCategory = normalizeCategory(r.category);
         if ($('form-title')) $('form-title').value = r.title || '';
         if ($('form-servings')) $('form-servings').value = r.servings || '';
-        if ($('form-category')) $('form-category').value = r.category || '主菜';
-        if ($('form-main-ing')) $('form-main-ing').value = r.mainIngredient || '';
-        if ($('form-sub-ings')) $('form-sub-ings').value = (r.subIngredients || []).join('、');
-        if ($('form-ing-detail')) $('form-ing-detail').value = r.ingredientsDetail || '';
+        if ($('form-tags')) $('form-tags').value = (r.tags || []).join('、');
+        if ($('form-ingredients')) $('form-ingredients').value = r.ingredients || '';
         if ($('form-steps')) $('form-steps').value = (r.steps || []).join('\n');
-        if ($('form-memo')) $('form-memo').value = r.memo || '';
+        if ($('form-point')) $('form-point').value = r.point || '';
         closeDetailModal();
         switchTab('add');
       }
@@ -2467,25 +2204,6 @@
       // =========================================================
       // 詳細モーダル・設定モーダル
       // =========================================================
-      function renderDetailSteps(r, groupNames) {
-        var info = buildStepsHtml(r, 'detail', groupNames);
-        var progressEl = $('detail-steps-progress');
-        var resetBtn = $('detail-steps-reset');
-        var containerEl = $('detail-steps-container');
-        if (!progressEl || !resetBtn || !containerEl) return;
-
-        if (info.progressText) {
-          progressEl.textContent = info.progressText;
-          progressEl.classList.remove('is-hidden');
-          progressEl.classList.toggle('all-done', info.allDone);
-          resetBtn.classList.toggle('is-hidden', info.doneCount === 0);
-        } else {
-          progressEl.classList.add('is-hidden');
-          resetBtn.classList.add('is-hidden');
-        }
-        containerEl.innerHTML = info.html;
-      }
-
       function updateDetailPinBtn(id) {
         var btn = $('detail-pin-btn');
         if (!btn) return;
@@ -2495,57 +2213,21 @@
         btn.style.color = pinned ? 'var(--surface)' : 'var(--text)';
       }
 
+      function renderDetailModalBody(r) {
+        var bodyEl = $('detail-modal-body');
+        if (!bodyEl || !r) return;
+        bodyEl.innerHTML = buildRecipeDetailBodyHtml(r, 'detail', false);
+      }
+
       function openDetailModal(id) {
         var r = state.recipes.find(function (x) { return x.id === id; });
         if (!r) return;
         state.detailId = id;
 
-        if ($('detail-book-page')) $('detail-book-page').textContent = r.bookName + ' / P.' + r.page;
+        if ($('detail-cat-badge')) $('detail-cat-badge').textContent = r.category;
         if ($('detail-title')) $('detail-title').textContent = r.title;
         updateDetailPinBtn(id);
-
-        var servEl = $('detail-servings');
-        if (servEl) {
-          if (r.servings) {
-            servEl.textContent = r.servings;
-            servEl.classList.remove('is-hidden');
-          } else {
-            servEl.textContent = '';
-            servEl.classList.add('is-hidden');
-          }
-        }
-
-        var tagsHtml = '<span class="tag-pill main">' + esc(r.mainIngredient) + '</span>';
-        (r.subIngredients || []).forEach(function (s) {
-          if (s) tagsHtml += '<span class="tag-pill">' + esc(s) + '</span>';
-        });
-        if ($('detail-tags')) $('detail-tags').innerHTML = tagsHtml;
-
-        var ingInfo = buildIngredientsListHtml(r.ingredientsDetail);
-        var ingListEl = $('detail-ing-list');
-        if (ingListEl) {
-          if (ingInfo.html) {
-            ingListEl.innerHTML = ingInfo.html;
-            ingListEl.classList.remove('is-hidden');
-          } else {
-            ingListEl.innerHTML = '';
-            ingListEl.classList.add('is-hidden');
-          }
-        }
-
-        renderDetailSteps(r, ingInfo.groupNames);
-
-        var memoCard = $('detail-memo-card');
-        var memoText = $('detail-memo-text');
-        if (memoCard && memoText) {
-          if (r.memo && r.memo.trim()) {
-            memoText.textContent = r.memo;
-            memoCard.classList.remove('is-hidden');
-          } else {
-            memoText.textContent = '';
-            memoCard.classList.add('is-hidden');
-          }
-        }
+        renderDetailModalBody(r);
 
         if ($('detail-modal')) $('detail-modal').classList.remove('is-hidden');
       }
@@ -2565,7 +2247,7 @@
       }
 
       // =========================================================
-      // Gemini API モデル自動判別・フォールバック＆写真OCR（v2.6強化）
+      // Gemini API モデル自動判別・フォールバック＆写真OCR
       // =========================================================
       function selectPrioritizedModels(rawModels) {
         var names = [];
@@ -2740,6 +2422,12 @@
         });
       }
 
+      on('form-cat-segment', 'click', function (e) {
+        var btn = e.target.closest('[data-form-cat]');
+        if (!btn) return;
+        setFormCategory(btn.getAttribute('data-form-cat'));
+      });
+
       on('btn-shuffle-menu', 'click', function () {
         generateRecommendedMenu();
         renderHome();
@@ -2771,9 +2459,8 @@
 
       on('btn-search-clear', 'click', function () {
         state.searchText = '';
-        state.searchBookFilter = 'all';
-        state.selectedMainIngs = [];
-        state.selectedSubIngs = [];
+        state.searchCatFilter = 'all';
+        state.selectedTags = [];
         renderSearchTab();
       });
 
@@ -2787,16 +2474,16 @@
           return;
         }
 
-        var homeBookBtn = e.target.closest('[data-home-book]');
-        if (homeBookBtn) {
-          state.homeBookFilter = homeBookBtn.getAttribute('data-home-book');
+        var homeCatBtn = e.target.closest('[data-home-cat]');
+        if (homeCatBtn) {
+          state.homeCatFilter = homeCatBtn.getAttribute('data-home-cat');
           renderHome();
           return;
         }
 
-        var searchBookBtn = e.target.closest('[data-search-book]');
-        if (searchBookBtn) {
-          state.searchBookFilter = searchBookBtn.getAttribute('data-search-book');
+        var searchCatBtn = e.target.closest('[data-search-cat]');
+        if (searchCatBtn) {
+          state.searchCatFilter = searchCatBtn.getAttribute('data-search-cat');
           renderSearchTab();
           return;
         }
@@ -2816,7 +2503,7 @@
         }
 
         var resetStepsBtn = e.target.closest('[data-reset-steps]');
-        if (resetStepsBtn) {
+        if (resetStepsBtn && resetStepsBtn.getAttribute('data-reset-ctx') === 'cook') {
           var rid = resetStepsBtn.getAttribute('data-reset-steps');
           state.stepChecks[rid] = [];
           saveStepChecks();
@@ -2836,22 +2523,12 @@
           return;
         }
 
-        var pickMain = e.target.closest('[data-pick-main]');
-        if (pickMain) {
-          var m = pickMain.getAttribute('data-pick-main');
-          var idxM = state.selectedMainIngs.indexOf(m);
-          if (idxM >= 0) state.selectedMainIngs.splice(idxM, 1);
-          else state.selectedMainIngs.push(m);
-          renderSearchTab();
-          return;
-        }
-
-        var pickSub = e.target.closest('[data-pick-sub]');
-        if (pickSub) {
-          var s = pickSub.getAttribute('data-pick-sub');
-          var idxS = state.selectedSubIngs.indexOf(s);
-          if (idxS >= 0) state.selectedSubIngs.splice(idxS, 1);
-          else state.selectedSubIngs.push(s);
+        var pickTag = e.target.closest('[data-pick-tag]');
+        if (pickTag) {
+          var t = pickTag.getAttribute('data-pick-tag');
+          var idxT = state.selectedTags.indexOf(t);
+          if (idxT >= 0) state.selectedTags.splice(idxT, 1);
+          else state.selectedTags.push(t);
           renderSearchTab();
           return;
         }
@@ -2863,29 +2540,29 @@
       });
 
       // 詳細モーダル内操作
-      on('detail-steps-container', 'click', function (e) {
-        var stepBtn = e.target.closest('[data-step-index]');
-        if (!stepBtn || !state.detailId) return;
-        var idx = parseInt(stepBtn.getAttribute('data-step-index'), 10);
-        if (isNaN(idx)) return;
-        var r = state.recipes.find(function (x) { return x.id === state.detailId; });
-        if (!r) return;
-        var parsed = parseStructuredIngredients(r.ingredientsDetail);
-        toggleStepCheck(r.id, idx);
-        renderDetailSteps(r, parsed.groupNames);
-        if (state.activeTab === 'cook') renderCookTab();
-      });
+      on('detail-modal-body', 'click', function (e) {
+        var resetBtn = e.target.closest('[data-reset-steps]');
+        if (resetBtn && state.detailId) {
+          var rReset = state.recipes.find(function (x) { return x.id === state.detailId; });
+          if (!rReset) return;
+          state.stepChecks[rReset.id] = [];
+          saveStepChecks();
+          renderDetailModalBody(rReset);
+          if (state.activeTab === 'cook') renderCookTab();
+          showToast('リセットしました');
+          return;
+        }
 
-      on('detail-steps-reset', 'click', function () {
-        if (!state.detailId) return;
-        var r = state.recipes.find(function (x) { return x.id === state.detailId; });
-        if (!r) return;
-        var parsed = parseStructuredIngredients(r.ingredientsDetail);
-        state.stepChecks[r.id] = [];
-        saveStepChecks();
-        renderDetailSteps(r, parsed.groupNames);
-        if (state.activeTab === 'cook') renderCookTab();
-        showToast('リセットしました');
+        var stepBtn = e.target.closest('[data-step-index]');
+        if (stepBtn && state.detailId) {
+          var idx = parseInt(stepBtn.getAttribute('data-step-index'), 10);
+          if (isNaN(idx)) return;
+          var rStep = state.recipes.find(function (x) { return x.id === state.detailId; });
+          if (!rStep) return;
+          toggleStepCheck(rStep.id, idx);
+          renderDetailModalBody(rStep);
+          if (state.activeTab === 'cook') renderCookTab();
+        }
       });
 
       on('detail-pin-btn', 'click', function () {
@@ -2928,7 +2605,7 @@
         showToast('削除しました');
       });
 
-      // 登録・編集フォーム
+      // 登録・編集フォーム送信
       on('btn-form-cancel-edit', 'click', function () {
         resetFormToNew();
         switchTab('home');
@@ -2936,24 +2613,21 @@
 
       on('recipe-form', 'submit', function (e) {
         e.preventDefault();
-        var bookName = ($('form-book') ? $('form-book').value.trim() : '') || BOOK_1;
-        var page = parseInt($('form-page') ? $('form-page').value : '1', 10) || 1;
         var title = $('form-title') ? $('form-title').value.trim() : '';
+        var category = normalizeCategory(state.formCategory);
         var servings = $('form-servings') ? $('form-servings').value.trim() : '';
-        var category = $('form-category') ? $('form-category').value : '主菜';
-        var mainIng = $('form-main-ing') ? $('form-main-ing').value.trim() : '';
-        var subRaw = $('form-sub-ings') ? $('form-sub-ings').value.trim() : '';
-        var ingDetail = $('form-ing-detail') ? $('form-ing-detail').value.trim() : '';
+        var tagsRaw = $('form-tags') ? $('form-tags').value.trim() : '';
+        var ingredients = $('form-ingredients') ? $('form-ingredients').value.trim() : '';
         var stepsRaw = $('form-steps') ? $('form-steps').value : '';
-        var memo = $('form-memo') ? $('form-memo').value.trim() : '';
+        var point = $('form-point') ? $('form-point').value.trim() : '';
 
-        if (!title || !mainIng) {
-          showToast('必須項目を入力してください');
+        if (!title) {
+          showToast('レシピ名を入力してください');
           return;
         }
 
-        var subList = subRaw
-          ? subRaw.split(/[、,\s　]+/).map(function (s) { return s.trim(); }).filter(Boolean)
+        var tagsList = tagsRaw
+          ? tagsRaw.split(/[、,\s　]+/).map(function (s) { return s.trim(); }).filter(Boolean)
           : [];
         var stepsList = stepsRaw
           ? stepsRaw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean)
@@ -2962,16 +2636,13 @@
         if (state.editingId) {
           var target = state.recipes.find(function (x) { return x.id === state.editingId; });
           if (target) {
-            target.bookName = bookName;
-            target.page = page;
             target.title = title;
-            target.servings = servings;
             target.category = category;
-            target.mainIngredient = mainIng;
-            target.subIngredients = subList;
-            target.ingredientsDetail = ingDetail;
+            target.servings = servings;
+            target.tags = tagsList;
+            target.ingredients = ingredients;
             target.steps = stepsList;
-            target.memo = memo;
+            target.point = point;
           }
           saveRecipes();
           resetFormToNew();
@@ -2981,15 +2652,12 @@
           state.recipes.unshift({
             id: 'r-' + Date.now(),
             title: title,
-            bookName: bookName,
-            page: page,
-            servings: servings,
             category: category,
-            mainIngredient: mainIng,
-            subIngredients: subList,
-            ingredientsDetail: ingDetail,
+            servings: servings,
+            tags: tagsList,
+            ingredients: ingredients,
             steps: stepsList,
-            memo: memo,
+            point: point,
             createdAt: Date.now()
           });
           saveRecipes();
@@ -2999,7 +2667,7 @@
         }
       });
 
-      // 写真OCR（合わせ調味料グループ厳密抽出プロンプト）
+      // 写真OCR（カテゴリー判定＋合わせ調味料グループ厳密抽出）
       on('btn-ocr-pick', 'click', function () {
         var apiKey = safeGet(STORAGE_API_KEY, '').trim();
         if (!apiKey) {
@@ -3030,28 +2698,26 @@
         try {
           var imgInline = await readImageAsBase64(file);
           var prompt =
-            'このレシピ本の写真から文字を読み取り、以下のJSON形式のみで出力してください。Markdown記号は不要です。\n' +
+            'このレシピの写真から文字を読み取り、以下のJSON形式のみで出力してください。Markdown記号は不要です。\n' +
             '【厳守ルール】\n' +
-            '1. ingredientsDetailは1行ごとに「材料名 : 分量」の形式で出力してください。\n' +
-            '2. レシピに「A」「B」「C」「★」「●」「たれ」「合わせ調味料」などの合わせ調味料グループや縦線括りがある場合、絶対にグループ記号を消さず、必ず [A] の行で開始し、グループ内の材料を並べ、グループの終わりを [/] の行で閉じて出力してください。\n' +
+            '1. categoryは料理内容から「メイン」「副菜」「汁物」のいずれか1つを必ず判定して出力してください。\n' +
+            '2. ingredientsは1行ごとに「材料名 … 分量」の形式で出力してください。\n' +
+            '3. レシピに「A」「B」「C」「★」「●」「たれ」「合わせ調味料」などの合わせ調味料グループや縦線括りがある場合、絶対にグループ記号を消さず、必ず [A] の行で開始し、グループ内の材料を並べ、グループの終わりを [/] の行で閉じて出力してください。\n' +
             '   例:\n' +
-            '   生ざけ : 2切れ (200g)\n' +
+            '   生ざけ … 2切れ (200g)\n' +
             '   [A]\n' +
-            '   しょうゆ、酒、みりん : 各大さじ1\n' +
-            '   バター : 10g\n' +
+            '   しょうゆ、酒、みりん … 各大さじ1\n' +
+            '   バター … 10g\n' +
             '   [/]\n' +
-            '3. steps（作り方）の文章中に出てくる「A」「B」「★」などのグループ記号も絶対に省略せずそのまま残してください。\n' +
+            '4. steps（作り方）の文章中に出てくる「A」「B」「★」などのグループ記号も絶対に省略せずそのまま残してください。\n' +
             '{\n' +
             '  "title": "レシピ名",\n' +
+            '  "category": "メイン または 副菜 または 汁物",\n' +
             '  "servings": "2人分（不明なら空文字）",\n' +
-            '  "book": "本の名前（不明なら空文字）",\n' +
-            '  "page": ページ番号の数値（不明なら1）,\n' +
-            '  "category": "主菜 または 副菜 または 汁物",\n' +
-            '  "mainIngredient": "メイン材料1つ",\n' +
-            '  "ingredients": ["検索用の組み合わせ食材1", "食材2"],\n' +
-            '  "ingredientsDetail": "材料名 : 分量 の改行区切り文字列（[A]〜[/]を含む）",\n' +
+            '  "tags": ["検索用の主な食材1", "食材2"],\n' +
+            '  "ingredients": "材料名 … 分量 の改行区切り文字列（[A]〜[/]を含む）",\n' +
             '  "steps": ["手順1", "手順2"],\n' +
-            '  "memo": "Pointやコツ（なければ空文字）"\n' +
+            '  "point": "Pointやコツ（なければ空文字）"\n' +
             '}';
 
           var payload = {
@@ -3080,26 +2746,19 @@
 
           var obj = JSON.parse(clean.slice(start, end + 1));
           if (obj.title && $('form-title')) $('form-title').value = String(obj.title).trim();
+          if (obj.category) setFormCategory(obj.category);
           if (obj.servings && $('form-servings')) $('form-servings').value = String(obj.servings).trim();
-          if ((obj.book || obj.bookName) && $('form-book')) $('form-book').value = String(obj.book || obj.bookName).trim();
-          if (obj.page && !isNaN(Number(obj.page)) && $('form-page')) $('form-page').value = Number(obj.page);
-          if ((obj.category === '主菜' || obj.category === '副菜' || obj.category === '汁物') && $('form-category')) {
-            $('form-category').value = obj.category;
+
+          var tagArr = Array.isArray(obj.tags) ? obj.tags : [];
+          if (tagArr.length > 0 && $('form-tags')) {
+            $('form-tags').value = tagArr.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('、');
           }
 
-          var mainIng = obj.mainIngredient ? String(obj.mainIngredient).trim() : '';
-          var ingArr = Array.isArray(obj.ingredients) ? obj.ingredients : (Array.isArray(obj.subIngredients) ? obj.subIngredients : []);
-          if (!mainIng && ingArr.length > 0) mainIng = String(ingArr[0]).trim();
-          if (mainIng && $('form-main-ing')) $('form-main-ing').value = mainIng;
-
-          var subFiltered = ingArr.map(function (x) { return String(x || '').trim(); }).filter(function (x) { return x && x !== mainIng; });
-          if (subFiltered.length > 0 && $('form-sub-ings')) $('form-sub-ings').value = subFiltered.join('、');
-
-          if ($('form-ing-detail')) {
-            if (Array.isArray(obj.ingredientsDetail)) {
-              $('form-ing-detail').value = obj.ingredientsDetail.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n');
-            } else if (typeof obj.ingredientsDetail === 'string') {
-              $('form-ing-detail').value = obj.ingredientsDetail.trim();
+          if ($('form-ingredients')) {
+            if (Array.isArray(obj.ingredients)) {
+              $('form-ingredients').value = obj.ingredients.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join('\n');
+            } else if (typeof obj.ingredients === 'string') {
+              $('form-ingredients').value = obj.ingredients.trim();
             }
           }
 
@@ -3111,9 +2770,10 @@
             }
           }
 
-          if ((obj.memo || obj.point) && $('form-memo')) {
-            $('form-memo').value = String(obj.memo || obj.point).trim();
+          if ((obj.point || obj.memo) && $('form-point')) {
+            $('form-point').value = String(obj.point || obj.memo).trim();
           }
+
           showToast('読み取り完了 (' + res.model + ')');
         } catch (err) {
           var box = $('api-status-box');
@@ -3182,14 +2842,14 @@
       on('btn-export-json', 'click', function () {
         try {
           var blob = new Blob([JSON.stringify({
-            version: 'v2.6',
+            version: 'v2.7',
             exportedAt: new Date().toISOString(),
             recipes: state.recipes
           }, null, 2)], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'recipe-book-v26.json';
+          a.download = 'recipe-book-v27.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
