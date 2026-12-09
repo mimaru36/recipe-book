@@ -19,6 +19,7 @@
       --beige: #EDE4D3;
       --group-bg: #FAF5EC;
       --divider: #F0EAE0;
+      --star-empty: #E6DDD0;
       --text: #3A322A;
       --sub: #8A7F75;
       --danger: #D94B3D;
@@ -365,6 +366,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
     }
 
     .btn-pin-pill {
@@ -411,7 +413,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 2px 18px 12px;
+      padding: 2px 18px 10px;
       scrollbar-width: none;
     }
 
@@ -445,11 +447,55 @@
       opacity: 0.78;
     }
 
+    /* コンパクトなソートバー */
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 18px 10px;
+    }
+
+    .sort-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sort-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sort-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--beige);
+      color: var(--sub);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sort-pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--surface);
+    }
+
     /* カテゴリー選択ピル（フォーム用） */
     .cat-segment {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+
+    .cat-segment-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .cat-pill-btn {
@@ -458,7 +504,7 @@
       color: var(--text);
       font-size: 13px;
       font-weight: 800;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 999px;
       text-align: center;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -468,6 +514,88 @@
       background: var(--orange);
       border-color: var(--orange);
       color: var(--surface);
+    }
+
+    /* 星評価UI（0.5刻み） */
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(243, 198, 79, 0.28);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .rating-widget {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--beige);
+      border-radius: 18px;
+    }
+
+    .rating-stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .star-slot {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .star-hit {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 2;
+    }
+
+    .star-hit.left {
+      left: 0;
+    }
+
+    .star-hit.right {
+      right: 0;
+    }
+
+    .rating-val-text {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .rating-step-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rating-mini-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--beige);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* レシピカード（アイコン・サムネイルなし） */
@@ -540,6 +668,32 @@
       color: var(--text);
       padding: 3px 10px;
       border-radius: 999px;
+    }
+
+    /* 目次カード */
+    .toc-card {
+      background: var(--surface);
+      padding: 13px 16px;
+      box-shadow: 0 2px 8px rgba(58, 50, 42, 0.04);
+      margin-bottom: 10px;
+    }
+
+    .toc-page-pill {
+      background: var(--orange);
+      color: var(--surface);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toc-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
     }
 
     /* 材料2カラムリスト＆合わせ調味料グループブロック */
@@ -702,6 +856,12 @@
       gap: 10px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .ocr-box {
       background: rgba(243, 198, 79, 0.25);
       border: 1.5px dashed var(--orange);
@@ -831,7 +991,7 @@
       color: var(--sub);
     }
 
-    /* 下部ナビゲーション（4タブ） */
+    /* 下部ナビゲーション（5タブ） */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -841,10 +1001,10 @@
       max-width: 440px;
       background: rgba(255, 255, 255, 0.96);
       border-top: 1.5px solid var(--beige);
-      padding: 8px 10px calc(8px + var(--safe-bottom));
+      padding: 8px 6px calc(8px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       z-index: 30;
     }
 
@@ -864,8 +1024,8 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 7px 4px;
-      border-radius: 18px;
+      padding: 7px 2px;
+      border-radius: 16px;
       color: var(--sub);
       font-size: 10px;
       font-weight: 800;
@@ -877,21 +1037,21 @@
     }
 
     .nav-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
     }
 
     .nav-badge {
       position: absolute;
       top: 3px;
-      right: 14px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 5px;
+      right: 8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
       border-radius: 999px;
       background: var(--mustard);
       color: var(--text);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
@@ -1058,6 +1218,9 @@
         </div>
 
         <div id="home-cat-chips" class="chip-scroll"></div>
+        <div class="sort-bar">
+          <div id="home-sort-pills" class="sort-pills"></div>
+        </div>
         <div id="home-recipe-list"></div>
       </section>
 
@@ -1089,13 +1252,53 @@
           <div id="search-tag-chips" class="chip-wrap"></div>
         </div>
 
-        <div class="pad-x" style="margin: 12px 0 8px;">
+        <div class="sort-bar" style="margin-top: 4px;">
           <h3 class="sec-title"><span id="search-result-count">0</span>件</h3>
+          <div id="search-sort-pills" class="sort-pills"></div>
         </div>
         <div id="search-result-list"></div>
       </section>
 
-      <!-- 4. 登録タブ（新規登録・編集両対応） -->
+      <!-- 4. 目次タブ -->
+      <section id="tab-books" class="is-hidden">
+        <div class="flush-left panel-beige">
+          <div class="row-between" style="margin-bottom: 10px;">
+            <h2 class="sec-title"><span class="dot-orange"></span>本の目次</h2>
+            <button id="btn-book-add" type="button" class="btn-dark tap" style="padding: 7px 14px; font-size: 12px;">＋ 本を追加</button>
+          </div>
+          <div id="books-tabs-scroll" class="chip-scroll" style="padding: 0 0 2px;"></div>
+        </div>
+
+        <div id="book-active-panel" class="is-hidden">
+          <div class="flush-right panel-surface">
+            <div class="row-between" style="margin-bottom: 10px;">
+              <h3 id="book-active-title" class="sec-title" style="min-width: 0; word-break: break-word;"></h3>
+              <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                <button id="btn-book-rename" type="button" class="btn-sm-pill tap">名称変更</button>
+                <button id="btn-book-delete" type="button" class="btn-sm-pill tap" style="background: var(--danger); color: var(--surface);">削除</button>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 10px;">
+              <button id="btn-toc-ocr" type="button" class="btn-orange tap" style="padding: 10px 6px; font-size: 12px;">写真読取</button>
+              <button id="btn-toc-add-one" type="button" class="btn-beige tap" style="padding: 10px 6px; font-size: 12px;">＋ 1件追加</button>
+              <button id="btn-toc-add-bulk" type="button" class="btn-beige tap" style="padding: 10px 6px; font-size: 12px;">一括追加</button>
+            </div>
+            <input id="toc-ocr-file-input" type="file" accept="image/*" class="is-hidden" />
+            <input id="toc-search-input" type="text" class="pill-input" style="background: var(--bg); border-color: var(--beige);" placeholder="目次を検索..." />
+          </div>
+
+          <div class="sort-bar">
+            <h3 class="sec-title"><span id="toc-count">0</span>件</h3>
+            <div id="toc-sort-pills" class="sort-pills"></div>
+          </div>
+          <div id="toc-list"></div>
+        </div>
+
+        <div id="book-empty-panel" class="flush-left empty-box is-hidden">本がありません</div>
+      </section>
+
+      <!-- 5. 登録タブ（新規登録・編集両対応） -->
       <section id="tab-add" class="is-hidden">
         <div class="flush-left panel-surface">
           <div class="row-between" style="margin-bottom: 12px;">
@@ -1116,6 +1319,11 @@
                 <button type="button" class="cat-pill-btn tap" data-form-cat="副菜">副菜</button>
                 <button type="button" class="cat-pill-btn tap" data-form-cat="汁物">汁物</button>
               </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">評価</span>
+              <div id="form-rating-widget"></div>
             </div>
 
             <div class="field">
@@ -1156,7 +1364,7 @@
 
     </main>
 
-    <!-- 下部ナビゲーション（4タブ） -->
+    <!-- 下部ナビゲーション（5タブ） -->
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active tap" data-nav="home">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1176,6 +1384,12 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span>探す</span>
+      </button>
+      <button type="button" class="nav-btn tap" data-nav="books">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>目次</span>
       </button>
       <button type="button" class="nav-btn tap" data-nav="add">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1200,8 +1414,86 @@
           <h2 id="detail-title" style="font-size: 20px; font-weight: 900; line-height: 1.3; margin-bottom: 10px;"></h2>
           <button id="detail-pin-btn" type="button" class="btn-white tap" style="width: 100%;">つくるに固定</button>
         </div>
-
         <div id="detail-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 本の追加・名称変更モーダル -->
+    <div id="book-modal" class="modal-backdrop is-hidden">
+      <div class="modal-dialog" style="text-align: left;">
+        <div class="row-between" style="margin-bottom: 14px;">
+          <h3 id="book-modal-title" style="font-size: 16px; font-weight: 900;">本を追加</h3>
+          <button id="book-modal-close" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
+        </div>
+        <form id="book-form">
+          <div class="field">
+            <label class="field-label" for="book-name-input">本のタイトル</label>
+            <input id="book-name-input" type="text" class="text-input" required />
+          </div>
+          <div class="grid-2">
+            <button id="book-modal-cancel" type="button" class="btn-beige tap">キャンセル</button>
+            <button type="submit" class="btn-orange tap">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 目次1件追加・編集モーダル -->
+    <div id="toc-item-modal" class="modal-backdrop is-hidden">
+      <div class="modal-sheet">
+        <div class="modal-header" style="background: var(--beige);">
+          <div class="row-between">
+            <h3 id="toc-item-modal-title" style="font-size: 17px; font-weight: 900;">目次を追加</h3>
+            <button id="toc-item-modal-close" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <form id="toc-item-form" class="flush-left panel-surface">
+            <div class="field">
+              <label class="field-label" for="toc-title-input">レシピ名</label>
+              <input id="toc-title-input" type="text" class="text-input" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="toc-page-input">ページ</label>
+              <input id="toc-page-input" type="text" class="text-input" placeholder="12" />
+            </div>
+            <div class="field">
+              <span class="field-label">カテゴリー</span>
+              <div id="toc-cat-segment" class="cat-segment-4">
+                <button type="button" class="cat-pill-btn active tap" data-toc-cat="メイン">メイン</button>
+                <button type="button" class="cat-pill-btn tap" data-toc-cat="副菜">副菜</button>
+                <button type="button" class="cat-pill-btn tap" data-toc-cat="汁物">汁物</button>
+                <button type="button" class="cat-pill-btn tap" data-toc-cat="その他">その他</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="toc-memo-input">メモ・材料</label>
+              <input id="toc-memo-input" type="text" class="text-input" placeholder="鶏肉、大根" />
+            </div>
+            <button type="submit" class="btn-orange tap" style="width: 100%; padding: 13px;">保存</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 目次一括テキスト追加モーダル -->
+    <div id="toc-bulk-modal" class="modal-backdrop is-hidden">
+      <div class="modal-sheet">
+        <div class="modal-header" style="background: var(--beige);">
+          <div class="row-between">
+            <h3 style="font-size: 17px; font-weight: 900;">目次を一括追加</h3>
+            <button id="toc-bulk-close" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <form id="toc-bulk-form" class="flush-left panel-surface">
+            <div class="field">
+              <label class="field-label" for="toc-bulk-text">レシピ名 / ページ</label>
+              <textarea id="toc-bulk-text" rows="7" class="text-area" placeholder="肉じゃが / 12&#10;豚のしょうが焼き / 18&#10;ほうれん草のおひたし / 45"></textarea>
+            </div>
+            <button type="submit" class="btn-orange tap" style="width: 100%; padding: 13px;">追加</button>
+          </form>
+        </div>
       </div>
     </div>
 
@@ -1212,7 +1504,7 @@
           <div class="row-between">
             <div style="display: flex; align-items: center; gap: 8px;">
               <h2 style="font-size: 18px; font-weight: 900;">設定</h2>
-              <span class="version-badge">v2.7</span>
+              <span class="version-badge">v2.8</span>
             </div>
             <button id="settings-close-btn" type="button" class="close-circle tap" aria-label="閉じる">✕</button>
           </div>
@@ -1254,10 +1546,10 @@
       </div>
     </div>
 
-    <!-- 削除確認モーダル -->
+    <!-- 削除確認モーダル（汎用） -->
     <div id="confirm-modal" class="modal-backdrop is-hidden" style="z-index: 75;">
       <div class="modal-dialog">
-        <h3 style="font-size: 16px; font-weight: 900; margin-bottom: 16px;">削除しますか？</h3>
+        <h3 id="confirm-title" style="font-size: 16px; font-weight: 900; margin-bottom: 16px;">削除しますか？</h3>
         <div class="grid-2">
           <button id="confirm-cancel" type="button" class="btn-beige tap">キャンセル</button>
           <button id="confirm-ok" type="button" class="btn-danger tap">削除</button>
@@ -1322,9 +1614,10 @@
         }
       }
 
-      // ストレージキー（v2.1〜v2.6互換）
+      // ストレージキー（v2.1〜v2.8互換）
       var STORAGE_RECIPES = 'recipe_book_v22_recipes';
       var LEGACY_RECIPES_KEYS = ['recipe_book_v21_recipes', 'recipeBook_recipes', 'recipe_book_recipes'];
+      var STORAGE_BOOKS = 'recipe_book_v28_books';
       var STORAGE_API_KEY = 'recipe_book_v22_api_key';
       var LEGACY_API_KEYS = ['recipe_book_v21_api_key', 'gemini_api_key'];
       var STORAGE_MODEL = 'recipe_book_v22_model';
@@ -1333,13 +1626,28 @@
       var STORAGE_WAKELOCK = 'recipe_book_v23_wakelock_on';
 
       var CATEGORIES = ['メイン', '副菜', '汁物'];
+      var TOC_CATEGORIES = ['メイン', '副菜', '汁物', 'その他'];
 
-      // 初期サンプルデータ（localStorageが空の場合のみプリロード）
+      var RECIPE_SORTS = [
+        { key: 'newest', label: '新着順' },
+        { key: 'rating_desc', label: '評価が高い順' },
+        { key: 'rating_asc', label: '評価が低い順' },
+        { key: 'name', label: '名前順' }
+      ];
+
+      var TOC_SORTS = [
+        { key: 'page', label: 'ページ順' },
+        { key: 'name', label: '名前順' },
+        { key: 'category', label: 'カテゴリー順' }
+      ];
+
+      // 初期サンプルデータ
       var INITIAL_RECIPES = [
         {
           id: 'r0-garibata',
           title: 'さけときのこのガリバタしょうゆ炒め',
           category: 'メイン',
+          rating: 4.5,
           servings: '2人分',
           tags: ['鮭', 'しめじ', 'バター', 'にんにく'],
           ingredients: [
@@ -1367,6 +1675,7 @@
           id: 'r1-gomaae',
           title: 'ほうれん草のごま和え',
           category: '副菜',
+          rating: 4.0,
           servings: '2人分',
           tags: ['ほうれん草', 'ごま'],
           ingredients: [
@@ -1389,6 +1698,7 @@
           id: 'r2-misoshiru',
           title: '豆腐とわかめのみそ汁',
           category: '汁物',
+          rating: 3.5,
           servings: '2人分',
           tags: ['豆腐', 'わかめ', 'ねぎ'],
           ingredients: [
@@ -1408,27 +1718,51 @@
         }
       ];
 
+      var INITIAL_BOOKS = [
+        {
+          id: 'book-sample-1',
+          title: '毎日の定番おかず',
+          items: [
+            { id: 'toc-1', title: 'さけときのこのガリバタしょうゆ炒め', page: '14', category: 'メイン', memo: '鮭、しめじ' },
+            { id: 'toc-2', title: '鶏の照り焼き', page: '22', category: 'メイン', memo: '鶏もも肉' },
+            { id: 'toc-3', title: 'きゅうりとわかめの酢の物', page: '56', category: '副菜', memo: 'きゅうり、わかめ' },
+            { id: 'toc-4', title: '具だくさん豚汁', page: '84', category: '汁物', memo: '豚肉、大根、にんじん' }
+          ]
+        }
+      ];
+
       // アプリ状態
       var state = {
         recipes: [],
+        books: [],
         activeTab: 'home',
         homeCatFilter: 'all',
+        homeSort: 'newest',
         searchCatFilter: 'all',
+        searchSort: 'newest',
         searchText: '',
         selectedTags: [],
         detailId: null,
         editingId: null,
         formCategory: 'メイン',
+        formRating: 0,
         stepChecks: {},
         pinnedIds: [],
         activeCookId: null,
         recommendedIds: [],
+        activeBookId: null,
+        tocSearchText: '',
+        tocSort: 'page',
+        bookModalMode: 'add',
+        editingTocItemId: null,
+        tocFormCategory: 'メイン',
+        pendingConfirmAction: null,
         wakeLockEnabled: false,
         wakeLockSentinel: null
       };
 
       // =========================================================
-      // カテゴリー正規化・データ互換性（v2.1〜v2.6対応）
+      // 正規化・永続化
       // =========================================================
       function normalizeCategory(cat) {
         var c = String(cat || '').trim();
@@ -1436,6 +1770,21 @@
         if (c === '副菜') return '副菜';
         if (c === '汁物') return '汁物';
         return 'メイン';
+      }
+
+      function normalizeTocCategory(cat) {
+        var c = String(cat || '').trim();
+        if (c === 'メイン' || c === '主菜') return 'メイン';
+        if (c === '副菜') return '副菜';
+        if (c === '汁物') return '汁物';
+        return 'その他';
+      }
+
+      function clampRating(val) {
+        var n = Number(val);
+        if (isNaN(n) || n <= 0) return 0;
+        if (n > 5) n = 5;
+        return Math.round(n * 2) / 2;
       }
 
       function normalizeRecipe(r, idx) {
@@ -1446,7 +1795,6 @@
           stepsArr = r.steps.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
         }
 
-        // 旧バージョンの mainIngredient + subIngredients を tags に統合
         var tagsArr = [];
         if (Array.isArray(r.tags)) {
           tagsArr = r.tags.map(function (s) { return String(s || '').trim(); }).filter(Boolean);
@@ -1474,6 +1822,7 @@
           id: r.id || ('r-' + Date.now() + '-' + idx),
           title: String(r.title || '無題のレシピ').trim(),
           category: normalizeCategory(r.category),
+          rating: clampRating(r.rating),
           servings: String(r.servings || '').trim(),
           tags: tagsArr,
           ingredients: ingText,
@@ -1483,8 +1832,29 @@
         };
       }
 
+      function normalizeBook(b, idx) {
+        var items = Array.isArray(b.items) ? b.items : [];
+        return {
+          id: b.id || ('book-' + Date.now() + '-' + idx),
+          title: String(b.title || '無題の本').trim(),
+          items: items.map(function (it, j) {
+            return {
+              id: it.id || ('toc-' + Date.now() + '-' + idx + '-' + j),
+              title: String(it.title || '').trim(),
+              page: String(it.page != null ? it.page : '').trim(),
+              category: normalizeTocCategory(it.category),
+              memo: String(it.memo || '').trim()
+            };
+          }).filter(function (it) { return Boolean(it.title); })
+        };
+      }
+
       function saveRecipes() {
         safeSet(STORAGE_RECIPES, JSON.stringify(state.recipes));
+      }
+
+      function saveBooks() {
+        safeSet(STORAGE_BOOKS, JSON.stringify(state.books));
       }
 
       function saveStepChecks() {
@@ -1497,6 +1867,7 @@
       }
 
       function loadAllData() {
+        // レシピ読み込み（旧キー互換）
         var raw = safeGet(STORAGE_RECIPES, '');
         if (!raw) {
           for (var i = 0; i < LEGACY_RECIPES_KEYS.length; i++) {
@@ -1528,6 +1899,28 @@
           saveRecipes();
         }
 
+        // 本の目次読み込み
+        var booksRaw = safeGet(STORAGE_BOOKS, '');
+        if (booksRaw) {
+          try {
+            var parsedBooks = JSON.parse(booksRaw);
+            if (Array.isArray(parsedBooks)) {
+              state.books = parsedBooks.map(normalizeBook);
+            } else {
+              state.books = INITIAL_BOOKS.map(normalizeBook);
+              saveBooks();
+            }
+          } catch (e) {
+            state.books = INITIAL_BOOKS.map(normalizeBook);
+            saveBooks();
+          }
+        } else {
+          state.books = INITIAL_BOOKS.map(normalizeBook);
+          saveBooks();
+        }
+        if (state.books.length > 0) state.activeBookId = state.books[0].id;
+
+        // APIキー互換
         if (!safeGet(STORAGE_API_KEY, '')) {
           for (var k = 0; k < LEGACY_API_KEYS.length; k++) {
             var oldKey = safeGet(LEGACY_API_KEYS[k], '');
@@ -1538,6 +1931,7 @@
           }
         }
 
+        // チェック状態
         try {
           var checksRaw = safeGet(STORAGE_CHECKS, '');
           if (checksRaw) {
@@ -1548,6 +1942,7 @@
           state.stepChecks = {};
         }
 
+        // 固定ID
         try {
           var pinnedRaw = safeGet(STORAGE_PINNED, '');
           if (pinnedRaw) {
@@ -1567,26 +1962,170 @@
       }
 
       // =========================================================
+      // 星5評価（0.5刻み）SVG＆ウィジェットヘルパー
+      // =========================================================
+      var starGradCounter = 0;
+      function buildStarSvg(fillState, size) {
+        var s = size || 22;
+        var path = 'M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z';
+        if (fillState === 'full') {
+          return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '" fill="#F3C64F" stroke="#F29938" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+        }
+        if (fillState === 'half') {
+          starGradCounter += 1;
+          var gid = 'sg' + starGradCounter;
+          return (
+            '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<defs><linearGradient id="' + gid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                '<stop offset="50%" stop-color="#F3C64F"/>' +
+                '<stop offset="50%" stop-color="#E6DDD0"/>' +
+              '</linearGradient></defs>' +
+              '<path d="' + path + '" fill="url(#' + gid + ')" stroke="#F29938" stroke-width="1.2" stroke-linejoin="round"/>' +
+            '</svg>'
+          );
+        }
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '" fill="#E6DDD0" stroke="#E6DDD0" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+      }
+
+      function formatRatingNum(rating) {
+        var r = clampRating(rating);
+        return r > 0 ? r.toFixed(1) : '未評価';
+      }
+
+      function buildRatingBadgeHtml(rating) {
+        var r = clampRating(rating);
+        if (r <= 0) return '';
+        return '<span class="rating-badge">' + buildStarSvg('full', 12) + '<span>' + r.toFixed(1) + '</span></span>';
+      }
+
+      function buildInteractiveRatingHtml(rating, ctx, targetId) {
+        var r = clampRating(rating);
+        var starsHtml = '';
+        for (var i = 1; i <= 5; i++) {
+          var fillState = r >= i ? 'full' : (r >= i - 0.5 ? 'half' : 'empty');
+          starsHtml +=
+            '<span class="star-slot">' +
+              '<button type="button" class="star-hit left" data-rate-set="' + (i - 0.5) + '" data-rate-ctx="' + esc(ctx) + '" data-rate-id="' + esc(targetId || '') + '" aria-label="' + (i - 0.5) + '"></button>' +
+              '<button type="button" class="star-hit right" data-rate-set="' + i + '" data-rate-ctx="' + esc(ctx) + '" data-rate-id="' + esc(targetId || '') + '" aria-label="' + i + '"></button>' +
+              buildStarSvg(fillState, 24) +
+            '</span>';
+        }
+
+        return (
+          '<div class="rating-widget">' +
+            '<div style="display: flex; align-items: center; gap: 6px;">' +
+              '<div class="rating-stars-row">' + starsHtml + '</div>' +
+              '<span class="rating-val-text">' + (r > 0 ? ('★ ' + r.toFixed(1)) : '未評価') + '</span>' +
+            '</div>' +
+            '<div class="rating-step-btns">' +
+              '<button type="button" class="rating-mini-btn tap" data-rate-delta="-0.5" data-rate-ctx="' + esc(ctx) + '" data-rate-id="' + esc(targetId || '') + '">-0.5</button>' +
+              '<button type="button" class="rating-mini-btn tap" data-rate-delta="0.5" data-rate-ctx="' + esc(ctx) + '" data-rate-id="' + esc(targetId || '') + '">+0.5</button>' +
+              '<button type="button" class="rating-mini-btn tap" data-rate-set="0" data-rate-ctx="' + esc(ctx) + '" data-rate-id="' + esc(targetId || '') + '">クリア</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function applyRatingChange(ctx, targetId, newVal) {
+        var val = clampRating(newVal);
+        if (ctx === 'form') {
+          state.formRating = val;
+          renderFormRatingWidget();
+          return;
+        }
+        var r = state.recipes.find(function (x) { return x.id === targetId; });
+        if (!r) return;
+        r.rating = val;
+        saveRecipes();
+        if (ctx === 'detail') {
+          renderDetailModalBody(r);
+          renderCurrentTab();
+        } else if (ctx === 'cook') {
+          renderCookTab();
+        }
+      }
+
+      function handleRatingClick(el) {
+        var ctx = el.getAttribute('data-rate-ctx');
+        var targetId = el.getAttribute('data-rate-id');
+        var cur = 0;
+        if (ctx === 'form') {
+          cur = state.formRating;
+        } else {
+          var found = state.recipes.find(function (x) { return x.id === targetId; });
+          if (found) cur = found.rating;
+        }
+
+        if (el.hasAttribute('data-rate-set')) {
+          applyRatingChange(ctx, targetId, parseFloat(el.getAttribute('data-rate-set')));
+        } else if (el.hasAttribute('data-rate-delta')) {
+          applyRatingChange(ctx, targetId, cur + parseFloat(el.getAttribute('data-rate-delta')));
+        }
+      }
+
+      function renderFormRatingWidget() {
+        var el = $('form-rating-widget');
+        if (!el) return;
+        el.innerHTML = buildInteractiveRatingHtml(state.formRating, 'form', '');
+      }
+
+      // =========================================================
+      // ソートヘルパー
+      // =========================================================
+      function sortRecipes(list, sortKey) {
+        var arr = list.slice();
+        if (sortKey === 'rating_desc') {
+          return arr.sort(function (a, b) {
+            var ra = clampRating(a.rating);
+            var rb = clampRating(b.rating);
+            if (ra === 0 && rb === 0) return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+            if (ra === 0) return 1;
+            if (rb === 0) return -1;
+            return rb - ra || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+          });
+        }
+        if (sortKey === 'rating_asc') {
+          return arr.sort(function (a, b) {
+            var ra = clampRating(a.rating);
+            var rb = clampRating(b.rating);
+            if (ra === 0 && rb === 0) return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+            if (ra === 0) return 1;
+            if (rb === 0) return -1;
+            return ra - rb || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+          });
+        }
+        if (sortKey === 'name') {
+          return arr.sort(function (a, b) {
+            return String(a.title || '').localeCompare(String(b.title || ''), 'ja');
+          });
+        }
+        return arr.sort(function (a, b) {
+          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+        });
+      }
+
+      function buildSortPillsHtml(sorts, currentKey, attrName) {
+        return sorts.map(function (s) {
+          var act = currentKey === s.key ? ' active' : '';
+          return '<button type="button" class="sort-pill tap' + act + '" ' + attrName + '="' + esc(s.key) + '">' + esc(s.label) + '</button>';
+        }).join('');
+      }
+
+      // =========================================================
       // 材料パーサー＆2カラム＋合わせ調味料グループ描画
       // =========================================================
       function splitIngredientLine(line) {
         var m = line.match(/^(.+?)\s*(?:[:：]|…+|\.{2,}|・{2,})\s*(.+)$/);
-        if (m) {
-          return { name: m[1].trim(), amount: m[2].trim() };
-        }
+        if (m) return { name: m[1].trim(), amount: m[2].trim() };
         var m2 = line.match(/^(.+?)\s+((?:各)?[0-9０-９一二三四五六七八九十/／.．〜~-]+.*|適量|少々|各少々|各適量|大さじ.*|小さじ.*|お好みで.*)$/);
-        if (m2) {
-          return { name: m2[1].trim(), amount: m2[2].trim() };
-        }
+        if (m2) return { name: m2[1].trim(), amount: m2[2].trim() };
         return { name: line.trim(), amount: '' };
       }
 
       function parseStructuredIngredients(rawText) {
         var blocks = [];
         var groupNames = [];
-        if (!rawText || !String(rawText).trim()) {
-          return { blocks: blocks, groupNames: groupNames };
-        }
+        if (!rawText || !String(rawText).trim()) return { blocks: blocks, groupNames: groupNames };
 
         var lines = String(rawText).split(/\r?\n/);
         var currentGroup = null;
@@ -1597,12 +2136,10 @@
             currentGroup = null;
             continue;
           }
-
           if (/^\[\/[^\]]*\]$/.test(line) || /^【\/[^】]*】$/.test(line)) {
             currentGroup = null;
             continue;
           }
-
           var grpMatch = line.match(/^(?:\[([^\]]+)\]|【([^】]+)】)$/);
           if (grpMatch) {
             var label = (grpMatch[1] || grpMatch[2] || '').trim();
@@ -1613,15 +2150,10 @@
               continue;
             }
           }
-
           var item = splitIngredientLine(line);
-          if (currentGroup) {
-            currentGroup.items.push(item);
-          } else {
-            blocks.push({ type: 'item', name: item.name, amount: item.amount });
-          }
+          if (currentGroup) currentGroup.items.push(item);
+          else blocks.push({ type: 'item', name: item.name, amount: item.amount });
         }
-
         return { blocks: blocks, groupNames: groupNames };
       }
 
@@ -1636,9 +2168,7 @@
 
       function buildIngredientsListHtml(rawText) {
         var parsed = parseStructuredIngredients(rawText);
-        if (parsed.blocks.length === 0) {
-          return { html: '', groupNames: [] };
-        }
+        if (parsed.blocks.length === 0) return { html: '', groupNames: [] };
 
         var html = parsed.blocks.map(function (b) {
           if (b.type === 'group') {
@@ -1676,7 +2206,6 @@
 
         var symRegex = new RegExp('([' + symbols.join('') + '])', 'g');
         escaped = escaped.replace(symRegex, '<span class="group-ref">$1</span>');
-
         escaped = escaped.replace(/([ＡＢＣＤ])/g, function (ch) {
           var half = String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
           return '<span class="group-ref">' + half + '</span>';
@@ -1686,8 +2215,7 @@
         customLabels.forEach(function (lbl) {
           var escLbl = esc(lbl).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           if (escLbl) {
-            var re = new RegExp(escLbl, 'g');
-            escaped = escaped.replace(re, '<span class="group-ref">' + esc(lbl) + '</span>');
+            escaped = escaped.replace(new RegExp(escLbl, 'g'), '<span class="group-ref">' + esc(lbl) + '</span>');
           }
         });
 
@@ -1702,6 +2230,7 @@
 
         var ingInfo = buildIngredientsListHtml(r.ingredients);
         var stepInfo = buildStepsHtml(r, ctx, ingInfo.groupNames);
+        var ratingHtml = '<div style="margin: 10px 0 12px;">' + buildInteractiveRatingHtml(r.rating, ctx, r.id) + '</div>';
 
         var topCardHtml = '';
         if (includeHeaderCard) {
@@ -1709,9 +2238,13 @@
             '<div class="flush-left panel-surface">' +
               '<div class="row-between" style="margin-bottom: 8px;">' +
                 '<span class="cat-badge">' + esc(r.category) + '</span>' +
-                '<button type="button" class="btn-sm-pill tap" data-unpin-one="' + esc(r.id) + '">固定解除</button>' +
+                '<div style="display: flex; gap: 6px;">' +
+                  '<button type="button" class="btn-sm-pill tap" data-cook-edit="' + esc(r.id) + '">編集</button>' +
+                  '<button type="button" class="btn-sm-pill tap" data-unpin-one="' + esc(r.id) + '">固定解除</button>' +
+                '</div>' +
               '</div>' +
-              '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 8px;">' + esc(r.title) + '</h3>' +
+              '<h3 style="font-size: 18px; font-weight: 900; line-height: 1.3;">' + esc(r.title) + '</h3>' +
+              ratingHtml +
               (tagsHtml ? '<div class="chip-wrap" style="margin-bottom: 10px;">' + tagsHtml + '</div>' : '') +
               '<div class="sec-title" style="margin-top: 6px;">' +
                 '<span class="dot-orange"></span>材料' +
@@ -1722,6 +2255,7 @@
         } else {
           topCardHtml =
             '<div class="flush-left panel-surface">' +
+              ratingHtml +
               '<h3 class="sec-title" style="margin-bottom: 8px;">' +
                 '<span class="dot-orange"></span>材料' +
                 (r.servings ? '<span class="servings-label">' + esc(r.servings) + '</span>' : '') +
@@ -1754,7 +2288,7 @@
       }
 
       // =========================================================
-      // トースト・ローディング
+      // トースト・ローディング・確認ダイアログ
       // =========================================================
       var toastTimer = null;
       function showToast(msg) {
@@ -1769,15 +2303,23 @@
       }
 
       function showLoading(title) {
-        var titleEl = $('loading-title');
-        var modalEl = $('loading-modal');
-        if (titleEl) titleEl.textContent = title || '処理中...';
-        if (modalEl) modalEl.classList.remove('is-hidden');
+        if ($('loading-title')) $('loading-title').textContent = title || '処理中...';
+        if ($('loading-modal')) $('loading-modal').classList.remove('is-hidden');
       }
 
       function hideLoading() {
-        var modalEl = $('loading-modal');
-        if (modalEl) modalEl.classList.add('is-hidden');
+        if ($('loading-modal')) $('loading-modal').classList.add('is-hidden');
+      }
+
+      function openConfirm(title, onOk) {
+        state.pendingConfirmAction = onOk;
+        if ($('confirm-title')) $('confirm-title').textContent = title || '削除しますか？';
+        if ($('confirm-modal')) $('confirm-modal').classList.remove('is-hidden');
+      }
+
+      function closeConfirm() {
+        state.pendingConfirmAction = null;
+        if ($('confirm-modal')) $('confirm-modal').classList.add('is-hidden');
       }
 
       // =========================================================
@@ -1830,9 +2372,8 @@
         state.wakeLockEnabled = !state.wakeLockEnabled;
         safeSet(STORAGE_WAKELOCK, state.wakeLockEnabled ? 'true' : 'false');
         updateWakeLockUI();
-        if (state.wakeLockEnabled) {
-          await acquireWakeLock(false);
-        } else {
+        if (state.wakeLockEnabled) await acquireWakeLock(false);
+        else {
           await releaseWakeLock();
           showToast('画面ON解除');
         }
@@ -1847,7 +2388,7 @@
       } catch (e) {}
 
       // =========================================================
-      // おすすめ献立（メイン・副菜・汁物から各1品）
+      // おすすめ献立・固定・カード描画
       // =========================================================
       function shuffleArray(arr) {
         var a = arr.slice();
@@ -1877,16 +2418,11 @@
 
         var rest = shuffleArray(all);
         for (var i = 0; i < rest.length && picked.length < Math.min(3, all.length); i++) {
-          if (picked.every(function (p) { return p.id !== rest[i].id; })) {
-            picked.push(rest[i]);
-          }
+          if (picked.every(function (p) { return p.id !== rest[i].id; })) picked.push(rest[i]);
         }
         state.recommendedIds = picked.map(function (r) { return r.id; });
       }
 
-      // =========================================================
-      // 固定（ピン留め）・カード・ステップ描画
-      // =========================================================
       function isPinned(id) {
         return state.pinnedIds.indexOf(id) !== -1;
       }
@@ -1929,6 +2465,7 @@
               '<div style="flex: 1; min-width: 0;">' +
                 '<div class="card-meta">' +
                   '<span class="cat-badge">' + esc(r.category) + '</span>' +
+                  buildRatingBadgeHtml(r.rating) +
                   (r.servings ? '<span class="servings-badge">' + esc(r.servings) + '</span>' : '') +
                 '</div>' +
                 '<div class="card-title">' + esc(r.title) + '</div>' +
@@ -1992,7 +2529,7 @@
       // =========================================================
       function switchTab(tabName) {
         state.activeTab = tabName;
-        ['home', 'cook', 'search', 'add'].forEach(function (t) {
+        ['home', 'cook', 'search', 'books', 'add'].forEach(function (t) {
           var el = $('tab-' + t);
           if (el) el.classList.toggle('is-hidden', t !== tabName);
         });
@@ -2011,6 +2548,7 @@
         if (state.activeTab === 'home') renderHome();
         else if (state.activeTab === 'cook') renderCookTab();
         else if (state.activeTab === 'search') renderSearchTab();
+        else if (state.activeTab === 'books') renderBooksTab();
         else if (state.activeTab === 'add') renderAddTab();
       }
 
@@ -2018,8 +2556,9 @@
       function renderHome() {
         var menuEl = $('home-menu-list');
         var chipsEl = $('home-cat-chips');
+        var sortEl = $('home-sort-pills');
         var listEl = $('home-recipe-list');
-        if (!menuEl || !chipsEl || !listEl) return;
+        if (!menuEl || !chipsEl || !sortEl || !listEl) return;
 
         var recRecipes = state.recommendedIds
           .map(function (id) { return state.recipes.find(function (r) { return r.id === id; }); })
@@ -2046,20 +2585,20 @@
         var catFilters = [{ key: 'all', label: 'すべて' }].concat(
           CATEGORIES.map(function (c) { return { key: c, label: c }; })
         );
-
         chipsEl.innerHTML = catFilters.map(function (f) {
           var act = state.homeCatFilter === f.key ? ' active' : '';
           return '<button type="button" class="chip tap' + act + '" data-home-cat="' + esc(f.key) + '">' + esc(f.label) + '</button>';
         }).join('');
 
+        sortEl.innerHTML = buildSortPillsHtml(RECIPE_SORTS, state.homeSort, 'data-home-sort');
+
         var filtered = state.recipes.filter(function (r) {
           return state.homeCatFilter === 'all' || r.category === state.homeCatFilter;
-        }).sort(function (a, b) {
-          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
         });
+        var sorted = sortRecipes(filtered, state.homeSort);
 
-        listEl.innerHTML = filtered.length
-          ? filtered.map(renderRecipeCard).join('')
+        listEl.innerHTML = sorted.length
+          ? sorted.map(renderRecipeCard).join('')
           : '<div class="flush-left empty-box">まだありません</div>';
       }
 
@@ -2101,10 +2640,11 @@
         var catChipsEl = $('search-cat-chips');
         var tagEl = $('search-tag-chips');
         var countEl = $('search-result-count');
+        var sortEl = $('search-sort-pills');
         var listEl = $('search-result-list');
         var clearBtn = $('btn-search-clear');
         var inputEl = $('search-text-input');
-        if (!catChipsEl || !tagEl || !countEl || !listEl || !clearBtn || !inputEl) return;
+        if (!catChipsEl || !tagEl || !countEl || !sortEl || !listEl || !clearBtn || !inputEl) return;
 
         inputEl.value = state.searchText;
 
@@ -2149,13 +2689,116 @@
           return true;
         });
 
-        countEl.textContent = matched.length;
-        listEl.innerHTML = matched.length
-          ? matched.map(renderRecipeCard).join('')
+        var sorted = sortRecipes(matched, state.searchSort);
+        countEl.textContent = sorted.length;
+        sortEl.innerHTML = buildSortPillsHtml(RECIPE_SORTS, state.searchSort, 'data-search-sort');
+        listEl.innerHTML = sorted.length
+          ? sorted.map(renderRecipeCard).join('')
           : '<div class="flush-left empty-box">見つかりません</div>';
       }
 
-      // 4. 登録（新規・編集両対応）
+      // 4. 目次タブ
+      function getActiveBook() {
+        if (!state.books.length) return null;
+        var found = state.books.find(function (b) { return b.id === state.activeBookId; });
+        if (!found) {
+          state.activeBookId = state.books[0].id;
+          return state.books[0];
+        }
+        return found;
+      }
+
+      function parsePageNum(pageStr) {
+        var m = String(pageStr || '').replace(/[０-９]/g, function (s) {
+          return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+        }).match(/\d+/);
+        return m ? parseInt(m[0], 10) : 999999;
+      }
+
+      function sortTocItems(items, sortKey) {
+        var arr = items.slice();
+        if (sortKey === 'name') {
+          return arr.sort(function (a, b) {
+            return String(a.title || '').localeCompare(String(b.title || ''), 'ja');
+          });
+        }
+        if (sortKey === 'category') {
+          return arr.sort(function (a, b) {
+            var ia = TOC_CATEGORIES.indexOf(a.category);
+            var ib = TOC_CATEGORIES.indexOf(b.category);
+            if (ia !== ib) return ia - ib;
+            return parsePageNum(a.page) - parsePageNum(b.page);
+          });
+        }
+        return arr.sort(function (a, b) {
+          return parsePageNum(a.page) - parsePageNum(b.page) || String(a.title || '').localeCompare(String(b.title || ''), 'ja');
+        });
+      }
+
+      function renderBooksTab() {
+        var tabsEl = $('books-tabs-scroll');
+        var activePanel = $('book-active-panel');
+        var emptyPanel = $('book-empty-panel');
+        var titleEl = $('book-active-title');
+        var searchEl = $('toc-search-input');
+        var countEl = $('toc-count');
+        var sortEl = $('toc-sort-pills');
+        var listEl = $('toc-list');
+        if (!tabsEl || !activePanel || !emptyPanel || !titleEl || !searchEl || !countEl || !sortEl || !listEl) return;
+
+        var activeBook = getActiveBook();
+        if (!activeBook) {
+          tabsEl.innerHTML = '';
+          activePanel.classList.add('is-hidden');
+          emptyPanel.classList.remove('is-hidden');
+          return;
+        }
+
+        emptyPanel.classList.add('is-hidden');
+        activePanel.classList.remove('is-hidden');
+
+        tabsEl.innerHTML = state.books.map(function (b) {
+          var act = b.id === activeBook.id ? ' active' : '';
+          return '<button type="button" class="chip tap' + act + '" data-book-select="' + esc(b.id) + '">' + esc(b.title) + ' <span class="chip-count">' + b.items.length + '</span></button>';
+        }).join('');
+
+        titleEl.textContent = activeBook.title;
+        searchEl.value = state.tocSearchText;
+        sortEl.innerHTML = buildSortPillsHtml(TOC_SORTS, state.tocSort, 'data-toc-sort');
+
+        var q = state.tocSearchText.trim().toLowerCase();
+        var filtered = activeBook.items.filter(function (it) {
+          if (!q) return true;
+          var hay = [it.title, it.page, it.category, it.memo].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        var sorted = sortTocItems(filtered, state.tocSort);
+        countEl.textContent = sorted.length;
+
+        listEl.innerHTML = sorted.length
+          ? sorted.map(function (it, idx) {
+              var flushClass = idx % 2 === 0 ? 'flush-left' : 'flush-right';
+              return (
+                '<div class="toc-card ' + flushClass + '">' +
+                  '<div class="card-meta">' +
+                    (it.page ? '<span class="toc-page-pill">p.' + esc(it.page) + '</span>' : '') +
+                    '<span class="cat-badge">' + esc(it.category) + '</span>' +
+                  '</div>' +
+                  '<div class="card-title">' + esc(it.title) + '</div>' +
+                  (it.memo ? '<div style="font-size: 12px; color: var(--sub); margin-top: 4px;">' + esc(it.memo) + '</div>' : '') +
+                  '<div class="toc-actions">' +
+                    '<button type="button" class="btn-sm-pill tap" style="background: var(--mustard);" data-toc-to-recipe="' + esc(it.id) + '">詳細レシピを作成</button>' +
+                    '<button type="button" class="btn-sm-pill tap" data-toc-edit="' + esc(it.id) + '">編集</button>' +
+                    '<button type="button" class="btn-sm-pill tap" style="background: var(--danger); color: var(--surface);" data-toc-del="' + esc(it.id) + '">削除</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div class="flush-left empty-box">まだありません</div>';
+      }
+
+      // 5. 登録（新規・編集両対応）
       function setFormCategory(cat) {
         state.formCategory = normalizeCategory(cat);
         var btns = document.querySelectorAll('[data-form-cat]');
@@ -2166,21 +2809,18 @@
 
       function renderAddTab() {
         var isEdit = Boolean(state.editingId);
-        var titleEl = $('form-mode-title');
-        var cancelBtn = $('btn-form-cancel-edit');
-        var ocrBox = $('ocr-box');
-        var submitBtn = $('btn-form-submit');
-
-        if (titleEl) titleEl.innerHTML = '<span class="dot-orange"></span>' + (isEdit ? '編集' : '登録');
-        if (cancelBtn) cancelBtn.classList.toggle('is-hidden', !isEdit);
-        if (ocrBox) ocrBox.classList.toggle('is-hidden', isEdit);
-        if (submitBtn) submitBtn.textContent = isEdit ? '更新' : '保存';
+        if ($('form-mode-title')) $('form-mode-title').innerHTML = '<span class="dot-orange"></span>' + (isEdit ? '編集' : '登録');
+        if ($('btn-form-cancel-edit')) $('btn-form-cancel-edit').classList.toggle('is-hidden', !isEdit);
+        if ($('ocr-box')) $('ocr-box').classList.toggle('is-hidden', isEdit);
+        if ($('btn-form-submit')) $('btn-form-submit').textContent = isEdit ? '更新' : '保存';
         setFormCategory(state.formCategory);
+        renderFormRatingWidget();
       }
 
       function resetFormToNew() {
         state.editingId = null;
         state.formCategory = 'メイン';
+        state.formRating = 0;
         var form = $('recipe-form');
         if (form) form.reset();
         renderAddTab();
@@ -2191,6 +2831,7 @@
         if (!r) return;
         state.editingId = r.id;
         state.formCategory = normalizeCategory(r.category);
+        state.formRating = clampRating(r.rating);
         if ($('form-title')) $('form-title').value = r.title || '';
         if ($('form-servings')) $('form-servings').value = r.servings || '';
         if ($('form-tags')) $('form-tags').value = (r.tags || []).join('、');
@@ -2201,8 +2842,16 @@
         switchTab('add');
       }
 
+      function createRecipeFromToc(tocItem) {
+        resetFormToNew();
+        if ($('form-title')) $('form-title').value = tocItem.title || '';
+        setFormCategory(tocItem.category === 'その他' ? 'メイン' : tocItem.category);
+        if (tocItem.memo && $('form-tags')) $('form-tags').value = tocItem.memo;
+        switchTab('add');
+      }
+
       // =========================================================
-      // 詳細モーダル・設定モーダル
+      // モーダル制御
       // =========================================================
       function updateDetailPinBtn(id) {
         var btn = $('detail-pin-btn');
@@ -2223,18 +2872,60 @@
         var r = state.recipes.find(function (x) { return x.id === id; });
         if (!r) return;
         state.detailId = id;
-
         if ($('detail-cat-badge')) $('detail-cat-badge').textContent = r.category;
         if ($('detail-title')) $('detail-title').textContent = r.title;
         updateDetailPinBtn(id);
         renderDetailModalBody(r);
-
         if ($('detail-modal')) $('detail-modal').classList.remove('is-hidden');
       }
 
       function closeDetailModal() {
         if ($('detail-modal')) $('detail-modal').classList.add('is-hidden');
         state.detailId = null;
+      }
+
+      function openBookModal(mode) {
+        state.bookModalMode = mode;
+        var active = getActiveBook();
+        if ($('book-modal-title')) $('book-modal-title').textContent = mode === 'rename' ? '名称変更' : '本を追加';
+        if ($('book-name-input')) $('book-name-input').value = (mode === 'rename' && active) ? active.title : '';
+        if ($('book-modal')) $('book-modal').classList.remove('is-hidden');
+      }
+
+      function closeBookModal() {
+        if ($('book-modal')) $('book-modal').classList.add('is-hidden');
+      }
+
+      function setTocFormCategory(cat) {
+        state.tocFormCategory = normalizeTocCategory(cat);
+        var btns = document.querySelectorAll('[data-toc-cat]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-toc-cat') === state.tocFormCategory);
+        }
+      }
+
+      function openTocItemModal(item) {
+        state.editingTocItemId = item ? item.id : null;
+        if ($('toc-item-modal-title')) $('toc-item-modal-title').textContent = item ? '目次を編集' : '目次を追加';
+        if ($('toc-title-input')) $('toc-title-input').value = item ? item.title : '';
+        if ($('toc-page-input')) $('toc-page-input').value = item ? item.page : '';
+        if ($('toc-memo-input')) $('toc-memo-input').value = item ? item.memo : '';
+        setTocFormCategory(item ? item.category : 'メイン');
+        if ($('toc-item-modal')) $('toc-item-modal').classList.remove('is-hidden');
+      }
+
+      function closeTocItemModal() {
+        state.editingTocItemId = null;
+        if ($('toc-item-modal')) $('toc-item-modal').classList.add('is-hidden');
+      }
+
+      function openTocBulkModal() {
+        if ($('toc-bulk-text')) $('toc-bulk-text').value = '';
+        if ($('toc-bulk-modal')) $('toc-bulk-modal').classList.remove('is-hidden');
+      }
+
+      function closeTocBulkModal() {
+        if ($('toc-bulk-modal')) $('toc-bulk-modal').classList.add('is-hidden');
       }
 
       function openSettingsModal() {
@@ -2297,9 +2988,7 @@
         }
 
         var models = selectPrioritizedModels((json && json.models) || []);
-        if (models.length === 0) {
-          throw new Error('利用可能なモデルがありません');
-        }
+        if (models.length === 0) throw new Error('利用可能なモデルがありません');
         return models;
       }
 
@@ -2424,8 +3113,12 @@
 
       on('form-cat-segment', 'click', function (e) {
         var btn = e.target.closest('[data-form-cat]');
-        if (!btn) return;
-        setFormCategory(btn.getAttribute('data-form-cat'));
+        if (btn) setFormCategory(btn.getAttribute('data-form-cat'));
+      });
+
+      on('toc-cat-segment', 'click', function (e) {
+        var btn = e.target.closest('[data-toc-cat]');
+        if (btn) setTocFormCategory(btn.getAttribute('data-toc-cat'));
       });
 
       on('btn-shuffle-menu', 'click', function () {
@@ -2464,8 +3157,215 @@
         renderSearchTab();
       });
 
+      on('toc-search-input', 'input', function (e) {
+        state.tocSearchText = e.target.value;
+        renderBooksTab();
+      });
+
+      // 本・目次モーダルボタン
+      on('btn-book-add', 'click', function () { openBookModal('add'); });
+      on('btn-book-rename', 'click', function () { openBookModal('rename'); });
+      on('book-modal-close', 'click', closeBookModal);
+      on('book-modal-cancel', 'click', closeBookModal);
+      on('book-modal', 'click', function (e) { if (e.target === $('book-modal')) closeBookModal(); });
+
+      on('btn-book-delete', 'click', function () {
+        var active = getActiveBook();
+        if (!active) return;
+        openConfirm('この本を削除しますか？', function () {
+          state.books = state.books.filter(function (b) { return b.id !== active.id; });
+          state.activeBookId = state.books.length ? state.books[0].id : null;
+          saveBooks();
+          renderBooksTab();
+          showToast('削除しました');
+        });
+      });
+
+      on('book-form', 'submit', function (e) {
+        e.preventDefault();
+        var name = $('book-name-input') ? $('book-name-input').value.trim() : '';
+        if (!name) return;
+        if (state.bookModalMode === 'rename') {
+          var active = getActiveBook();
+          if (active) active.title = name;
+          saveBooks();
+          showToast('変更しました');
+        } else {
+          var newBook = { id: 'book-' + Date.now(), title: name, items: [] };
+          state.books.push(newBook);
+          state.activeBookId = newBook.id;
+          saveBooks();
+          showToast('追加しました');
+        }
+        closeBookModal();
+        renderBooksTab();
+      });
+
+      on('btn-toc-add-one', 'click', function () { openTocItemModal(null); });
+      on('toc-item-modal-close', 'click', closeTocItemModal);
+      on('toc-item-modal', 'click', function (e) { if (e.target === $('toc-item-modal')) closeTocItemModal(); });
+
+      on('toc-item-form', 'submit', function (e) {
+        e.preventDefault();
+        var active = getActiveBook();
+        if (!active) return;
+        var title = $('toc-title-input') ? $('toc-title-input').value.trim() : '';
+        var page = $('toc-page-input') ? $('toc-page-input').value.trim() : '';
+        var memo = $('toc-memo-input') ? $('toc-memo-input').value.trim() : '';
+        if (!title) return;
+
+        if (state.editingTocItemId) {
+          var target = active.items.find(function (x) { return x.id === state.editingTocItemId; });
+          if (target) {
+            target.title = title;
+            target.page = page;
+            target.category = state.tocFormCategory;
+            target.memo = memo;
+          }
+          showToast('更新しました');
+        } else {
+          active.items.push({
+            id: 'toc-' + Date.now(),
+            title: title,
+            page: page,
+            category: state.tocFormCategory,
+            memo: memo
+          });
+          showToast('追加しました');
+        }
+        saveBooks();
+        closeTocItemModal();
+        renderBooksTab();
+      });
+
+      on('btn-toc-add-bulk', 'click', openTocBulkModal);
+      on('toc-bulk-close', 'click', closeTocBulkModal);
+      on('toc-bulk-modal', 'click', function (e) { if (e.target === $('toc-bulk-modal')) closeTocBulkModal(); });
+
+      on('toc-bulk-form', 'submit', function (e) {
+        e.preventDefault();
+        var active = getActiveBook();
+        if (!active) return;
+        var raw = $('toc-bulk-text') ? $('toc-bulk-text').value : '';
+        var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        var added = 0;
+        lines.forEach(function (line, idx) {
+          var parts = line.split(/[\/／]/);
+          var title = (parts[0] || '').trim();
+          var page = (parts[1] || '').replace(/^[pPｐＰ]\.?/, '').trim();
+          if (title) {
+            active.items.push({
+              id: 'toc-' + Date.now() + '-' + idx,
+              title: title,
+              page: page,
+              category: 'メイン',
+              memo: ''
+            });
+            added += 1;
+          }
+        });
+        if (added > 0) {
+          saveBooks();
+          renderBooksTab();
+          showToast(added + '件追加しました');
+        }
+        closeTocBulkModal();
+      });
+
+      // 目次OCR
+      on('btn-toc-ocr', 'click', function () {
+        var apiKey = safeGet(STORAGE_API_KEY, '').trim();
+        if (!apiKey) {
+          showToast('APIキーを設定してください');
+          openSettingsModal();
+          return;
+        }
+        var inp = $('toc-ocr-file-input');
+        if (inp) {
+          inp.value = '';
+          inp.click();
+        }
+      });
+
+      on('toc-ocr-file-input', 'change', async function (e) {
+        var file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        var active = getActiveBook();
+        if (!active) return;
+
+        var apiKey = safeGet(STORAGE_API_KEY, '').trim();
+        if (!apiKey) {
+          showToast('APIキーを設定してください');
+          openSettingsModal();
+          return;
+        }
+
+        showLoading('目次を読み取り中...');
+        try {
+          var imgInline = await readImageAsBase64(file);
+          var prompt =
+            'この料理本の目次ページの写真からレシピ一覧を読み取り、以下のJSON配列のみを出力してください。Markdown記号は不要です。\n' +
+            'categoryは「メイン」「副菜」「汁物」「その他」のいずれかを判定してください。pageは数字のみ（不明なら空文字）。\n' +
+            '[\n' +
+            '  { "title": "レシピ名", "page": "12", "category": "メイン", "memo": "主な食材（分かれば）" }\n' +
+            ']';
+
+          var res = await callGeminiWithAutoFallback(apiKey, {
+            contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: imgInline }] }]
+          }, false);
+          imgInline.data = '';
+
+          var rawText = (res.data && res.data.candidates && res.data.candidates[0] && res.data.candidates[0].content && res.data.candidates[0].content.parts)
+            ? res.data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('\n')
+            : '';
+
+          var clean = rawText.replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
+          var start = clean.indexOf('[');
+          var end = clean.lastIndexOf(']');
+          if (start === -1 || end <= start) throw new Error('JSON抽出に失敗しました');
+
+          var arr = JSON.parse(clean.slice(start, end + 1));
+          if (!Array.isArray(arr) || arr.length === 0) throw new Error('項目が見つかりません');
+
+          var count = 0;
+          arr.forEach(function (it, idx) {
+            var t = String(it && it.title ? it.title : '').trim();
+            if (!t) return;
+            active.items.push({
+              id: 'toc-' + Date.now() + '-' + idx,
+              title: t,
+              page: String(it.page != null ? it.page : '').replace(/^[pPｐＰ]\.?/, '').trim(),
+              category: normalizeTocCategory(it.category),
+              memo: String(it.memo || '').trim()
+            });
+            count += 1;
+          });
+
+          saveBooks();
+          renderBooksTab();
+          showToast(count + '件追加しました');
+        } catch (err) {
+          var box = $('api-status-box');
+          if (box) {
+            box.textContent = 'エラー\n' + (err.message || '');
+            box.className = 'status-box err';
+          }
+          showToast('読み取り失敗');
+        } finally {
+          hideLoading();
+        }
+      });
+
       // メイン領域のクリック委譲
       on('main-scroll', 'click', function (e) {
+        var rateBtn = e.target.closest('[data-rate-set], [data-rate-delta]');
+        if (rateBtn) {
+          e.stopPropagation();
+          handleRatingClick(rateBtn);
+          return;
+        }
+
         var togglePinBtn = e.target.closest('[data-toggle-pin]');
         if (togglePinBtn) {
           e.stopPropagation();
@@ -2481,6 +3381,13 @@
           return;
         }
 
+        var homeSortBtn = e.target.closest('[data-home-sort]');
+        if (homeSortBtn) {
+          state.homeSort = homeSortBtn.getAttribute('data-home-sort');
+          renderHome();
+          return;
+        }
+
         var searchCatBtn = e.target.closest('[data-search-cat]');
         if (searchCatBtn) {
           state.searchCatFilter = searchCatBtn.getAttribute('data-search-cat');
@@ -2488,10 +3395,69 @@
           return;
         }
 
+        var searchSortBtn = e.target.closest('[data-search-sort]');
+        if (searchSortBtn) {
+          state.searchSort = searchSortBtn.getAttribute('data-search-sort');
+          renderSearchTab();
+          return;
+        }
+
+        var bookSelect = e.target.closest('[data-book-select]');
+        if (bookSelect) {
+          state.activeBookId = bookSelect.getAttribute('data-book-select');
+          renderBooksTab();
+          return;
+        }
+
+        var tocSortBtn = e.target.closest('[data-toc-sort]');
+        if (tocSortBtn) {
+          state.tocSort = tocSortBtn.getAttribute('data-toc-sort');
+          renderBooksTab();
+          return;
+        }
+
+        var tocToRecipe = e.target.closest('[data-toc-to-recipe]');
+        if (tocToRecipe) {
+          var b1 = getActiveBook();
+          if (!b1) return;
+          var item1 = b1.items.find(function (x) { return x.id === tocToRecipe.getAttribute('data-toc-to-recipe'); });
+          if (item1) createRecipeFromToc(item1);
+          return;
+        }
+
+        var tocEdit = e.target.closest('[data-toc-edit]');
+        if (tocEdit) {
+          var b2 = getActiveBook();
+          if (!b2) return;
+          var item2 = b2.items.find(function (x) { return x.id === tocEdit.getAttribute('data-toc-edit'); });
+          if (item2) openTocItemModal(item2);
+          return;
+        }
+
+        var tocDel = e.target.closest('[data-toc-del]');
+        if (tocDel) {
+          var b3 = getActiveBook();
+          if (!b3) return;
+          var delId = tocDel.getAttribute('data-toc-del');
+          openConfirm('この項目を削除しますか？', function () {
+            b3.items = b3.items.filter(function (x) { return x.id !== delId; });
+            saveBooks();
+            renderBooksTab();
+            showToast('削除しました');
+          });
+          return;
+        }
+
         var cookSelect = e.target.closest('[data-cook-select]');
         if (cookSelect) {
           state.activeCookId = cookSelect.getAttribute('data-cook-select');
           renderCookTab();
+          return;
+        }
+
+        var cookEdit = e.target.closest('[data-cook-edit]');
+        if (cookEdit) {
+          startEditInForm(cookEdit.getAttribute('data-cook-edit'));
           return;
         }
 
@@ -2541,6 +3507,13 @@
 
       // 詳細モーダル内操作
       on('detail-modal-body', 'click', function (e) {
+        var rateBtn = e.target.closest('[data-rate-set], [data-rate-delta]');
+        if (rateBtn) {
+          e.stopPropagation();
+          handleRatingClick(rateBtn);
+          return;
+        }
+
         var resetBtn = e.target.closest('[data-reset-steps]');
         if (resetBtn && state.detailId) {
           var rReset = state.recipes.find(function (x) { return x.id === state.detailId; });
@@ -2577,32 +3550,30 @@
       });
 
       on('detail-del-btn', 'click', function () {
-        if ($('confirm-modal')) $('confirm-modal').classList.remove('is-hidden');
+        if (!state.detailId) return;
+        var targetId = state.detailId;
+        openConfirm('このレシピを削除しますか？', function () {
+          state.recipes = state.recipes.filter(function (x) { return x.id !== targetId; });
+          state.pinnedIds = state.pinnedIds.filter(function (id) { return id !== targetId; });
+          state.recommendedIds = state.recommendedIds.filter(function (id) { return id !== targetId; });
+          delete state.stepChecks[targetId];
+          saveRecipes();
+          savePinned();
+          saveStepChecks();
+          closeDetailModal();
+          renderCurrentTab();
+          showToast('削除しました');
+        });
       });
 
       on('detail-close-btn', 'click', closeDetailModal);
-      on('detail-modal', 'click', function (e) {
-        if (e.target === $('detail-modal')) closeDetailModal();
-      });
+      on('detail-modal', 'click', function (e) { if (e.target === $('detail-modal')) closeDetailModal(); });
 
-      on('confirm-cancel', 'click', function () {
-        if ($('confirm-modal')) $('confirm-modal').classList.add('is-hidden');
-      });
-
+      on('confirm-cancel', 'click', closeConfirm);
       on('confirm-ok', 'click', function () {
-        if (!state.detailId) return;
-        var targetId = state.detailId;
-        state.recipes = state.recipes.filter(function (x) { return x.id !== targetId; });
-        state.pinnedIds = state.pinnedIds.filter(function (id) { return id !== targetId; });
-        state.recommendedIds = state.recommendedIds.filter(function (id) { return id !== targetId; });
-        delete state.stepChecks[targetId];
-        saveRecipes();
-        savePinned();
-        saveStepChecks();
-        if ($('confirm-modal')) $('confirm-modal').classList.add('is-hidden');
-        closeDetailModal();
-        renderCurrentTab();
-        showToast('削除しました');
+        var fn = state.pendingConfirmAction;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
       });
 
       // 登録・編集フォーム送信
@@ -2615,6 +3586,7 @@
         e.preventDefault();
         var title = $('form-title') ? $('form-title').value.trim() : '';
         var category = normalizeCategory(state.formCategory);
+        var rating = clampRating(state.formRating);
         var servings = $('form-servings') ? $('form-servings').value.trim() : '';
         var tagsRaw = $('form-tags') ? $('form-tags').value.trim() : '';
         var ingredients = $('form-ingredients') ? $('form-ingredients').value.trim() : '';
@@ -2638,6 +3610,7 @@
           if (target) {
             target.title = title;
             target.category = category;
+            target.rating = rating;
             target.servings = servings;
             target.tags = tagsList;
             target.ingredients = ingredients;
@@ -2653,6 +3626,7 @@
             id: 'r-' + Date.now(),
             title: title,
             category: category,
+            rating: rating,
             servings: servings,
             tags: tagsList,
             ingredients: ingredients,
@@ -2667,7 +3641,7 @@
         }
       });
 
-      // 写真OCR（カテゴリー判定＋合わせ調味料グループ厳密抽出）
+      // レシピ写真OCR
       on('btn-ocr-pick', 'click', function () {
         var apiKey = safeGet(STORAGE_API_KEY, '').trim();
         if (!apiKey) {
@@ -2703,12 +3677,6 @@
             '1. categoryは料理内容から「メイン」「副菜」「汁物」のいずれか1つを必ず判定して出力してください。\n' +
             '2. ingredientsは1行ごとに「材料名 … 分量」の形式で出力してください。\n' +
             '3. レシピに「A」「B」「C」「★」「●」「たれ」「合わせ調味料」などの合わせ調味料グループや縦線括りがある場合、絶対にグループ記号を消さず、必ず [A] の行で開始し、グループ内の材料を並べ、グループの終わりを [/] の行で閉じて出力してください。\n' +
-            '   例:\n' +
-            '   生ざけ … 2切れ (200g)\n' +
-            '   [A]\n' +
-            '   しょうゆ、酒、みりん … 各大さじ1\n' +
-            '   バター … 10g\n' +
-            '   [/]\n' +
             '4. steps（作り方）の文章中に出てくる「A」「B」「★」などのグループ記号も絶対に省略せずそのまま残してください。\n' +
             '{\n' +
             '  "title": "レシピ名",\n' +
@@ -2720,17 +3688,9 @@
             '  "point": "Pointやコツ（なければ空文字）"\n' +
             '}';
 
-          var payload = {
-            contents: [{
-              role: 'user',
-              parts: [
-                { text: prompt },
-                { inlineData: imgInline }
-              ]
-            }]
-          };
-
-          var res = await callGeminiWithAutoFallback(apiKey, payload, false);
+          var res = await callGeminiWithAutoFallback(apiKey, {
+            contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: imgInline }] }]
+          }, false);
           imgInline.data = '';
 
           var rawText = (res.data && res.data.candidates && res.data.candidates[0] && res.data.candidates[0].content && res.data.candidates[0].content.parts)
@@ -2740,9 +3700,7 @@
           var clean = rawText.replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
           var start = clean.indexOf('{');
           var end = clean.lastIndexOf('}');
-          if (start === -1 || end <= start) {
-            throw new Error('JSON抽出に失敗しました');
-          }
+          if (start === -1 || end <= start) throw new Error('JSON抽出に失敗しました');
 
           var obj = JSON.parse(clean.slice(start, end + 1));
           if (obj.title && $('form-title')) $('form-title').value = String(obj.title).trim();
@@ -2842,14 +3800,15 @@
       on('btn-export-json', 'click', function () {
         try {
           var blob = new Blob([JSON.stringify({
-            version: 'v2.7',
+            version: 'v2.8',
             exportedAt: new Date().toISOString(),
-            recipes: state.recipes
+            recipes: state.recipes,
+            books: state.books
           }, null, 2)], { type: 'application/json' });
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'recipe-book-v27.json';
+          a.download = 'recipe-book-v28.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -2879,6 +3838,11 @@
             if (!list) throw new Error('形式エラー');
             state.recipes = list.map(normalizeRecipe);
             saveRecipes();
+            if (parsed && Array.isArray(parsed.books)) {
+              state.books = parsed.books.map(normalizeBook);
+              state.activeBookId = state.books.length ? state.books[0].id : null;
+              saveBooks();
+            }
             generateRecommendedMenu();
             renderCurrentTab();
             showToast(state.recipes.length + '件読み込みました');
